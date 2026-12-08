@@ -885,10 +885,12 @@ button {
 }
 
 .dir-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding: 18px 22px;
+  cursor: pointer;
   background: rgba(255, 255, 255, 0.12);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
@@ -944,6 +946,13 @@ button {
   border-bottom: 1px solid rgba(255, 255, 255, 0.48);
   padding-bottom: 2px;
   transition: opacity var(--transition), border-color var(--transition);
+}
+
+.dir-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
 }
 
 .dir-card__link:hover {
