@@ -1,0 +1,58 @@
+/* Gradient plaque theme — inspired by DOMSO-VERSHENIE blue-to-white banner */
+
+/* Active direction tab */
+.dir-tab.is-active {
+  background: linear-gradient(108deg, #3b68a5 0%, #5882ba 58%, #83a6d2 100%);
+  border-color: rgba(59, 104, 165, 0.45);
+  color: var(--color-white);
+}
+
+/* Directions right plaque */
+.dir-tabs__panels {
+  background: linear-gradient(102deg, #3e6ba8 0%, #6d92c3 40%, #b4c8e2 76%, #edf3fa 100%);
+  border: 1px solid rgba(44, 92, 156, 0.14);
+}
+
+.dir-tabs__panels svg path {
+  stroke: #2c5c9c;
+  stroke-opacity: 0.18;
+}
+
+/* Lead form plaque (text on left, white form on right) */
+.lead-box {
+  background: linear-gradient(96deg, #3e6ba8 0%, #5b83ba 38%, #a6bedc 72%, #edf3fa 94%, #f7faff 100%);
+  border: 1px solid rgba(44, 92, 156, 0.14);
+}
+
+/* Subscribe plaque (white form on left, text on right — mirrored so text stays on rich blue) */
+.lead-box--subscribe {
+  background: linear-gradient(276deg, #3e6ba8 0%, #5b83ba 38%, #a6bedc 72%, #edf3fa 94%, #f7faff 100%);
+}
+
+.lead-box__wave path {
+  stroke: #2c5c9c;
+  stroke-opacity: 0.16;
+}
+
+.lead-box .lead-form {
+  box-shadow: 0 14px 34px rgba(44, 92, 156, 0.14);
+  border: 1px solid rgba(44, 92, 156, 0.1);
+}
+
+.lead-box__eyebrow {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.lead-box__desc {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+@media (max-width: 960px) {
+  .lead-box {
+    background: linear-gradient(180deg, #3e6ba8 0%, #5b83ba 42%, #b4c8e2 78%, #edf3fa 100%);
+  }
+
+  .lead-box--subscribe {
+    background: linear-gradient(0deg, #3e6ba8 0%, #5b83ba 42%, #b4c8e2 78%, #edf3fa 100%);
+  }
+}
