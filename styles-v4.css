@@ -24,40 +24,53 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-y: overlay;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-::-webkit-scrollbar {
+html::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-scrollbar {
+  position: fixed;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  width: 10px;
+  z-index: 9999;
+  background: transparent;
+  pointer-events: none;
+}
+
+.custom-scrollbar__thumb {
+  position: absolute;
+  top: 0;
+  right: 0;
   width: 8px;
-  height: 8px;
-  background: transparent;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: var(--color-navy);
+  min-height: 44px;
   border-radius: 999px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
+  background-color: var(--color-navy);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
+  pointer-events: auto;
+  cursor: grab;
+  transition: width 0.16s ease, background-color 0.16s ease;
+  will-change: transform;
 }
 
-::-webkit-scrollbar-thumb:hover {
+.custom-scrollbar__thumb:hover,
+.custom-scrollbar__thumb.is-dragging {
+  width: 10px;
   background-color: var(--color-blue);
 }
 
-::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
+.custom-scrollbar__thumb.is-dragging {
+  cursor: grabbing;
 }
 
-@supports not selector(::-webkit-scrollbar) {
-  html {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-navy) transparent;
+@media (pointer: coarse) {
+  .custom-scrollbar {
+    display: none;
   }
 }
 

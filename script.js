@@ -914,4 +914,90 @@ document.addEventListener('DOMContentLoaded', () => {
 
     toObserve.forEach((el) => observer.observe(el));
   })();
+
+  // Custom transparent overlay scrollbar (full-bleed page, zero white track)
+  (function initCustomScrollbar() {
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+
+    const track = document.createElement('div');
+    track.className = 'custom-scrollbar';
+    track.setAttribute('aria-hidden', 'true');
+
+    const thumb = document.createElement('div');
+    thumb.className = 'custom-scrollbar__thumb';
+    track.appendChild(thumb);
+    document.body.appendChild(track);
+
+    let isDragging = false;
+    let dragStartY = 0;
+    let dragStartScroll = 0;
+    let rafId = 0;
+
+    const updateThumb = () => {
+      rafId = 0;
+      const docEl = document.documentElement;
+      const scrollHeight = docEl.scrollHeight;
+      const clientHeight = window.innerHeight;
+      const maxScroll = scrollHeight - clientHeight;
+
+      if (maxScroll <= 0) {
+        track.style.display = 'none';
+        return;
+      }
+      track.style.display = '';
+
+      const trackHeight = track.clientHeight;
+      const thumbHeight = Math.max(48, Math.round((clientHeight / scrollHeight) * trackHeight));
+      const maxThumbTop = trackHeight - thumbHeight;
+      const scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      const thumbTop = scrollRatio * maxThumbTop;
+
+      thumb.style.height = `${thumbHeight}px`;
+      thumb.style.transform = `translate3d(0, ${thumbTop}px, 0)`;
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateThumb);
+    };
+
+    thumb.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      dragStartY = e.clientY;
+      dragStartScroll = window.scrollY;
+      thumb.classList.add('is-dragging');
+      thumb.setPointerCapture(e.pointerId);
+      document.documentElement.style.scrollBehavior = 'auto';
+      e.preventDefault();
+    });
+
+    thumb.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const docEl = document.documentElement;
+      const maxScroll = docEl.scrollHeight - window.innerHeight;
+      const maxThumbTop = track.clientHeight - thumb.clientHeight;
+      if (maxThumbTop <= 0) return;
+
+      const deltaY = e.clientY - dragStartY;
+      const nextScroll = dragStartScroll + (deltaY / maxThumbTop) * maxScroll;
+      window.scrollTo(0, Math.min(maxScroll, Math.max(0, nextScroll)));
+    });
+
+    const endDrag = () => {
+      if (!isDragging) return;
+      isDragging = false;
+      thumb.classList.remove('is-dragging');
+      document.documentElement.style.scrollBehavior = '';
+    };
+
+    thumb.addEventListener('pointerup', endDrag);
+    thumb.addEventListener('pointercancel', endDrag);
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(scheduleUpdate).observe(document.body);
+    }
+
+    updateThumb();
+  })();
 });
