@@ -38,7 +38,7 @@ html::-webkit-scrollbar {
   right: 4px;
   bottom: 4px;
   width: 10px;
-  z-index: 9999;
+  z-index: 40;
   background: transparent;
   pointer-events: none;
 }
@@ -152,6 +152,8 @@ button {
    Top Announcement Bar
    =========================== */
 .top-bar {
+  position: relative;
+  z-index: 110;
   background-color: #7d9236;
   color: var(--color-white);
   font-size: 13px;

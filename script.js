@@ -933,6 +933,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let dragStartScroll = 0;
     let rafId = 0;
 
+    const headerEl = document.querySelector('.header');
+
     const updateThumb = () => {
       rafId = 0;
       const docEl = document.documentElement;
@@ -945,6 +947,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       track.style.display = '';
+
+      const topOffset = headerEl ? Math.max(4, Math.round(headerEl.getBoundingClientRect().bottom) + 6) : 4;
+      track.style.top = `${topOffset}px`;
 
       const trackHeight = track.clientHeight;
       const thumbHeight = Math.max(48, Math.round((clientHeight / scrollHeight) * trackHeight));
