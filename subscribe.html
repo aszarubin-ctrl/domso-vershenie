@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подписка на новости — ДОМСО-ВЕРШЕНИЕ</title>
+  <meta
+    name="description"
+    content="Получайте анонсы новых курсов, открытых вебинаров, семинаров и акций СО-ВЕРШЕНИЕ."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles-v4.css" />
+  <style>
+    body.subscribe-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f4f7fb;
+    }
+
+    body.subscribe-page .subscribe {
+      width: 100%;
+      padding: 40px 0;
+      background-color: transparent;
+    }
+  </style>
+</head>
+<body class="subscribe-page">
+  <section class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
+    <div class="container">
+      <div class="lead-box lead-box--subscribe">
+        <svg class="lead-box__wave" viewBox="0 0 1200 420" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M-20 140C160 190 310 90 520 120C710 148 860 290 1040 270C1120 260 1170 230 1220 195" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.16" />
+          <path d="M-20 164C160 214 310 114 520 144C710 172 860 314 1040 294C1120 284 1170 254 1220 219" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.12" />
+          <path d="M-20 188C160 238 310 138 520 168C710 196 860 338 1040 318C1120 308 1170 278 1220 243" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.08" />
+        </svg>
+
+        <form class="lead-form subscribe-form" id="subscribe-form">
+          <div class="lead-form__fields">
+            <div class="lead-form__row">
+              <label class="lead-form__field">
+                <input type="text" name="name" placeholder=" " required />
+                <span class="lead-form__label">Имя</span>
+              </label>
+              <label class="lead-form__field">
+                <input type="email" name="email" placeholder=" " required />
+                <span class="lead-form__label">Email</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="lead-form__consents">
+            <label class="consent-check">
+              <input type="checkbox" name="pdn" required />
+              <span>
+                Я&nbsp;даю <a href="#legal-pdn">согласие на&nbsp;обработку персональных данных</a> и&nbsp;ознакомлен(а) с&nbsp;<a href="#legal-policy">Политикой обработки персональных данных</a>
+              </span>
+            </label>
+            <label class="consent-check">
+              <input type="checkbox" name="promo" />
+              <span>
+                Я&nbsp;даю <a href="#legal-promo">согласие на&nbsp;получение информационной рассылки</a>
+              </span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn--primary lead-form__submit">
+            Отправить
+          </button>
+        </form>
+
+        <div class="lead-box__info">
+          <span class="lead-box__eyebrow">Рассылка</span>
+          <h1 class="lead-box__title" id="subscribe-title">
+            Подписка на&nbsp;новости
+          </h1>
+          <p class="lead-box__desc">
+            Получайте анонсы новых курсов, открытых вебинаров, семинаров и&nbsp;акций СО-ВЕРШЕНИЕ
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
