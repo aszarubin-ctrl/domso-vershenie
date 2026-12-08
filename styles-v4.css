@@ -2382,12 +2382,12 @@ button {
 }
 
 .footer__logo {
-  display: inline-block;
-  margin-bottom: 18px;
+  display: block;
+  margin-bottom: 20px;
 }
 
 .footer__logo-img {
-  height: 118px;
+  height: 138px;
   width: auto;
 }
 
