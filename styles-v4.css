@@ -128,6 +128,8 @@ button {
 
 .btn--primary {
   background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-blue) 52%, var(--color-navy) 100%);
+  background-origin: border-box;
+  border-radius: 999px;
   color: var(--color-white);
   border-color: transparent;
 }
