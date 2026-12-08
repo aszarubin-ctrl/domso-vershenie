@@ -2504,11 +2504,17 @@ button {
 
 .footer__legal-links {
   grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.95fr;
+  align-items: start;
+  gap: 8px 40px;
+}
+
+.footer__legal-col {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 6px 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
 }
 
 .footer__legal-links a {
@@ -2709,6 +2715,8 @@ button {
 
   .footer__legal-links {
     grid-column: auto;
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
 }
 
