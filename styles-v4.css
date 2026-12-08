@@ -862,7 +862,7 @@ button {
   min-width: 0;
   min-height: 100%;
   padding: 24px;
-  background-color: var(--color-blue);
+  background: linear-gradient(135deg, var(--color-blue) 0%, #1d4479 58%, var(--color-navy) 100%);
   border-radius: var(--radius-card);
 }
 
@@ -889,16 +889,20 @@ button {
   flex-direction: column;
   align-items: flex-start;
   padding: 18px 22px;
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.36);
   border-radius: var(--radius-card);
-  transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+  box-shadow: 0 12px 32px rgba(11, 36, 54, 0.18);
+  transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
 .dir-card:hover {
   transform: translateY(-3px);
-  background-color: #f4f8fd;
-  box-shadow: 0 6px 16px rgba(1, 20, 46, 0.1);
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(255, 255, 255, 0.54);
+  box-shadow: 0 14px 36px rgba(11, 36, 54, 0.22);
 }
 
 .dir-card__badge {
@@ -909,7 +913,7 @@ button {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-blue);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .dir-card__title {
@@ -919,14 +923,14 @@ button {
   font-weight: 700;
   line-height: 1.35;
   text-transform: uppercase;
-  color: var(--color-navy);
+  color: var(--color-white);
 }
 
 .dir-card__desc {
   margin: 0 0 14px;
   font-size: 13px;
   line-height: 1.55;
-  color: var(--color-navy-muted);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .dir-card__link {
@@ -936,15 +940,15 @@ button {
   gap: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--color-blue);
-  border-bottom: 1px solid rgba(44, 92, 156, 0.35);
+  color: var(--color-white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.48);
   padding-bottom: 2px;
   transition: opacity var(--transition), border-color var(--transition);
 }
 
 .dir-card__link:hover {
-  opacity: 0.78;
-  border-color: var(--color-blue);
+  opacity: 0.85;
+  border-color: var(--color-white);
 }
 
 .dir-card__arrow {
@@ -957,7 +961,7 @@ button {
 }
 
 .dir-card:hover .dir-card__link {
-  border-color: var(--color-blue);
+  border-color: var(--color-white);
 }
 
 .dir-ref {
