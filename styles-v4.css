@@ -805,9 +805,10 @@ button {
 
 .dir-tab:hover:not(.is-active) {
   transform: translateY(-3px);
-  background-color: var(--color-white);
-  border-color: rgba(44, 92, 156, 0.42);
-  box-shadow: 0 6px 16px rgba(1, 20, 46, 0.05);
+  background-color: var(--color-blue);
+  color: var(--color-white);
+  border-color: var(--color-blue);
+  box-shadow: 0 6px 16px rgba(1, 20, 46, 0.08);
 }
 
 .dir-tab.is-active {
@@ -831,7 +832,8 @@ button {
   transition: background-color var(--transition), color var(--transition);
 }
 
-.dir-tab.is-active .dir-tab__count {
+.dir-tab.is-active .dir-tab__count,
+.dir-tab:hover:not(.is-active) .dir-tab__count {
   background-color: rgba(255, 255, 255, 0.18);
   color: var(--color-white);
 }
@@ -853,7 +855,8 @@ button {
   transition: color var(--transition);
 }
 
-.dir-tab.is-active .dir-tab__desc {
+.dir-tab.is-active .dir-tab__desc,
+.dir-tab:hover:not(.is-active) .dir-tab__desc {
   color: rgba(255, 255, 255, 0.88);
 }
 
