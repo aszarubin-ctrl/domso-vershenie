@@ -17,82 +17,88 @@
   />
   <link rel="stylesheet" href="styles-v4.css" />
   <style>
-    /* Фоновый градиент с яркими светящимися пятнами для демонстрации эффекта матового стекла */
     body.subscribe-page {
-      position: relative;
       min-height: 100vh;
       margin: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow-x: hidden;
-      background-color: #03152e;
-      background-image:
-        radial-gradient(circle at 16% 24%, rgba(92, 168, 255, 0.72) 0%, rgba(44, 92, 156, 0.28) 32%, transparent 60%),
-        radial-gradient(circle at 82% 22%, rgba(125, 194, 72, 0.62) 0%, rgba(107, 158, 65, 0.22) 30%, transparent 58%),
-        radial-gradient(circle at 52% 82%, rgba(56, 132, 232, 0.65) 0%, rgba(28, 68, 128, 0.25) 34%, transparent 62%),
-        radial-gradient(circle at 86% 78%, rgba(124, 92, 255, 0.45) 0%, transparent 48%),
-        linear-gradient(135deg, #021024 0%, #0a2852 48%, #041936 100%);
+      background-color: #f4f7fb;
     }
 
     body.subscribe-page .subscribe {
-      position: relative;
-      z-index: 1;
       width: 100%;
-      padding: 48px 0;
+      padding: 40px 0;
       background-color: transparent;
     }
 
-    /* Плашка в стиле Glassmorphism */
+    /* Тёмно-синий блок с мягкими яркими пятнами позади формы, чтобы матовое стекло было хорошо видно */
     body.subscribe-page .lead-box--subscribe {
-      background: rgba(255, 255, 255, 0.12);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      backdrop-filter: blur(14px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 24px 60px rgba(1, 14, 34, 0.42),
-        inset 0 1px 1px rgba(255, 255, 255, 0.32);
+      background:
+        radial-gradient(circle at 18% 22%, rgba(92, 168, 255, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 44% 82%, rgba(125, 194, 72, 0.52) 0%, transparent 46%),
+        radial-gradient(circle at 32% 50%, rgba(74, 144, 240, 0.42) 0%, transparent 50%),
+        linear-gradient(135deg, var(--color-blue) 0%, #1d4479 58%, var(--color-navy) 100%);
     }
 
     body.subscribe-page .lead-box__wave path {
-      stroke: #ffffff;
-      stroke-opacity: 0.18;
+      stroke-opacity: 0.24;
     }
 
-    /* Контрастный текст на пестром фоне */
-    body.subscribe-page .lead-box__eyebrow {
-      color: rgba(255, 255, 255, 0.88);
-      text-shadow: 0 1px 6px rgba(1, 14, 34, 0.35);
-    }
-
-    body.subscribe-page .lead-box__title {
-      color: #ffffff;
-      text-shadow: 0 2px 14px rgba(1, 14, 34, 0.35);
-    }
-
-    body.subscribe-page .lead-box__desc {
-      color: rgba(255, 255, 255, 0.92);
-      text-shadow: 0 1px 8px rgba(1, 14, 34, 0.3);
-    }
-
-    /* Внутренняя карточка формы — светлое матовое стекло для чёткой читаемости полей */
+    /* Эффект матового стекла (Glassmorphism) — применён только к бывшей белой плашке формы */
     body.subscribe-page .subscribe-form {
-      background: rgba(255, 255, 255, 0.78);
-      -webkit-backdrop-filter: blur(12px) saturate(150%);
-      backdrop-filter: blur(12px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.14);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       box-shadow:
-        0 16px 38px rgba(1, 14, 34, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        0 20px 48px rgba(1, 14, 34, 0.34),
+        inset 0 1px 1px rgba(255, 255, 255, 0.34);
+      color: #ffffff;
     }
 
     body.subscribe-page .subscribe-form .lead-form__field input {
-      background-color: rgba(255, 255, 255, 0.88);
-      border-color: rgba(44, 92, 156, 0.28);
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
     }
 
     body.subscribe-page .subscribe-form .lead-form__field input:focus {
-      background-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16);
+    }
+
+    body.subscribe-page .subscribe-form .lead-form__label {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    body.subscribe-page .subscribe-form .lead-form__field input:focus + .lead-form__label,
+    body.subscribe-page .subscribe-form .lead-form__field input:not(:placeholder-shown) + .lead-form__label {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    body.subscribe-page .subscribe-form .consent-check {
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 1px 4px rgba(1, 14, 34, 0.28);
+    }
+
+    body.subscribe-page .subscribe-form .consent-check input[type='checkbox'] {
+      accent-color: #ffffff;
+    }
+
+    body.subscribe-page .subscribe-form .consent-check a {
+      color: #ffffff;
+    }
+
+    body.subscribe-page .subscribe-form .consent-check a:hover {
+      opacity: 0.82;
+      color: #ffffff;
+    }
+
+    body.subscribe-page .subscribe-form .lead-form__submit {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 24px rgba(1, 14, 34, 0.28);
     }
   </style>
 </head>
