@@ -2108,9 +2108,9 @@ button {
 .consent-check {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  font-size: 12px;
-  line-height: 1.45;
+  gap: 9px;
+  font-size: 11px;
+  line-height: 1.4;
   color: var(--color-navy-muted);
   cursor: pointer;
 }
