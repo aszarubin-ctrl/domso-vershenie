@@ -164,7 +164,7 @@
 
     .event-program .section-header {
       text-align: center;
-      margin: 0 auto 36px;
+      margin: 0 auto 44px;
     }
 
     .event-program .section-header__title {
@@ -173,67 +173,71 @@
 
     .event-program__cards {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 20px;
-      max-width: 1080px;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      max-width: 680px;
       margin: 0 auto;
+      padding-bottom: 80px;
     }
 
     .event-point {
-      flex: 0 1 calc((100% - 40px) / 3);
-      min-width: 280px;
-      max-width: 346px;
+      position: sticky;
+      top: calc(100px + var(--card-i, 0) * 16px);
+      z-index: calc(var(--card-i, 0) + 1);
+      width: 100%;
       display: flex;
       flex-direction: row;
       align-items: center;
       justify-content: flex-start;
       text-align: left;
-      gap: 14px;
-      padding: 16px 20px 16px 14px;
-      background: rgba(255, 255, 255, 0.75);
-      -webkit-backdrop-filter: blur(12px) saturate(160%);
-      backdrop-filter: blur(12px) saturate(160%);
-      border: 1px solid rgba(44, 92, 156, 0.22);
+      gap: 22px;
+      padding: 24px 28px;
+      background: #ffffff;
+      border: 1px solid rgba(44, 92, 156, 0.2);
       border-radius: var(--radius-card);
-      box-shadow: 0 4px 12px rgba(1, 20, 46, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition), border-color var(--transition);
+      box-shadow: 0 8px 24px rgba(1, 20, 46, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transform-origin: top center;
+      will-change: transform, filter;
+      transition: background-color var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .event-point:nth-child(even) {
+      background: #f4f7fb;
     }
 
     .event-point:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.9);
       border-color: rgba(44, 92, 156, 0.36);
-      box-shadow: 0 6px 16px rgba(1, 20, 46, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 30px rgba(1, 20, 46, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     .event-point__icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 64px;
-      height: 64px;
+      width: 84px;
+      height: 84px;
       flex-shrink: 0;
     }
 
     .event-point__icon svg {
-      width: 64px;
-      height: 64px;
+      width: 84px;
+      height: 84px;
       display: block;
       overflow: visible;
     }
 
     .event-point__text {
       margin: 0;
-      font-size: 13.5px;
+      font-size: 15px;
       font-weight: 400;
       line-height: 1.55;
       color: var(--color-navy);
     }
 
     .event-quote-box {
-      max-width: 1080px;
-      margin: 28px auto 0;
+      max-width: 680px;
+      margin: 0 auto;
       padding: 28px 32px;
       background-color: #f4f7fb;
       border: 1px solid rgba(44, 92, 156, 0.22);
@@ -354,11 +358,6 @@
       .sun-stage {
         max-width: 400px;
       }
-
-      .event-point {
-        flex: 0 1 calc((100% - 20px) / 2);
-        max-width: none;
-      }
     }
 
     @media (max-width: 680px) {
@@ -374,10 +373,24 @@
         padding: 36px 0 48px;
       }
 
+      .event-program__cards {
+        padding-bottom: 56px;
+      }
+
       .event-point {
-        flex: 1 1 100%;
-        min-width: 0;
-        max-width: 100%;
+        top: calc(82px + var(--card-i, 0) * 12px);
+        gap: 16px;
+        padding: 18px 20px;
+      }
+
+      .event-point__icon,
+      .event-point__icon svg {
+        width: 68px;
+        height: 68px;
+      }
+
+      .event-point__text {
+        font-size: 14px;
       }
 
       .event-invite__box {
@@ -560,7 +573,7 @@
         </div>
 
         <div class="event-program__cards">
-            <article class="event-point">
+            <article class="event-point" style="--card-i: 0">
               <span class="event-point__icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none">
                   <path d="M4 37 C16 44 26 23 40 31 C49 36 55 24 60 22 L60 28 C54 31 48 42 39 37 C26 29 16 50 4 43 Z" fill="url(#ep-ribbon)"/>
@@ -577,7 +590,7 @@
               </span>
               <p class="event-point__text">Знакомство со&nbsp;специалистами Центра, их направлениями и&nbsp;проектами</p>
             </article>
-            <article class="event-point">
+            <article class="event-point" style="--card-i: 1">
               <span class="event-point__icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none">
                   <path d="M5 42 C18 35 28 47 43 38 C50 34 55 31 59 32 L59 37 C54 36 49 39 42 43 C27 52 17 40 5 47 Z" fill="url(#ep-ribbon)" opacity="0.65"/>
@@ -595,7 +608,7 @@
               </span>
               <p class="event-point__text">Живое общение и&nbsp;обмен опытом</p>
             </article>
-            <article class="event-point">
+            <article class="event-point" style="--card-i: 2">
               <span class="event-point__icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none">
                   <path d="M5 40 C17 46 28 28 41 34 C49 38 55 28 59 24 L59 30 C54 34 48 43 40 39 C27 33 17 51 5 45 Z" fill="url(#ep-ribbon)"/>
@@ -612,7 +625,7 @@
               </span>
               <p class="event-point__text">Обсуждение идей и&nbsp;стратегий развития на&nbsp;2027&nbsp;год</p>
             </article>
-            <article class="event-point">
+            <article class="event-point" style="--card-i: 3">
               <span class="event-point__icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none">
                   <path d="M6 34 C19 42 29 22 42 30 C49 35 54 27 58 24 L58 30 C53 33 48 40 41 35 C29 27 19 47 6 39 Z" fill="url(#ep-ribbon)"/>
@@ -628,7 +641,7 @@
               </span>
               <p class="event-point__text">Новые знакомства и&nbsp;возможности для&nbsp;совместных проектов</p>
             </article>
-            <article class="event-point">
+            <article class="event-point" style="--card-i: 4">
               <span class="event-point__icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none">
                   <path d="M5 42 C18 35 28 47 43 38 C51 33 55 31 59 33 L59 38 C54 36 50 38 42 43 C28 52 17 40 5 47 Z" fill="url(#ep-ribbon)" opacity="0.85"/>
@@ -1159,6 +1172,44 @@
 
     resize();
     requestAnimationFrame(render);
+  })();
+
+  (function initStackingCards() {
+    const cards = Array.from(document.querySelectorAll('.event-program__cards .event-point'));
+    if (!cards.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const fadeRange = 220;
+    let ticking = false;
+
+    function updateDeck() {
+      ticking = false;
+      const rects = cards.map((card) => card.getBoundingClientRect());
+      const pinnedTops = cards.map((card) => parseFloat(getComputedStyle(card).top) || 100);
+
+      for (let i = 0; i < cards.length; i++) {
+        let depth = 0;
+        for (let j = i + 1; j < cards.length; j++) {
+          const progress = Math.max(0, Math.min(1, (pinnedTops[j] + fadeRange - rects[j].top) / fadeRange));
+          depth += progress;
+        }
+        const scale = (1 - depth * 0.028).toFixed(4);
+        const brightness = (1 - depth * 0.022).toFixed(4);
+        cards[i].style.transform = depth > 0.001 ? `scale(${scale})` : 'scale(1)';
+        cards[i].style.filter = depth > 0.001 ? `brightness(${brightness})` : 'none';
+      }
+    }
+
+    function requestUpdate() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateDeck);
+      }
+    }
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate, { passive: true });
+    updateDeck();
   })();
   </script>
 </body>
