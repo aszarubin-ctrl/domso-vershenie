@@ -431,8 +431,22 @@
 
       <nav class="nav" id="main-nav" aria-label="Главное меню">
         <ul class="nav__list">
-          <li class="nav__item">
-            <a href="index.html#directions" class="nav__link">Направления</a>
+          <li class="nav__item nav__item--dropdown">
+            <button
+              class="nav__link nav__dropdown-toggle"
+              type="button"
+              aria-expanded="false"
+            >
+              Направления
+              <svg class="nav__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <ul class="nav__dropdown">
+              <li><a href="index.html#psy-unity" class="nav__dropdown-link">Консультации: работа с&nbsp;телом и&nbsp;состоянием</a></li>
+              <li><a href="index.html#fmt" class="nav__dropdown-link">Физкультурно-оздоровительное направление</a></li>
+              <li><a href="index.html#dpo" class="nav__dropdown-link">Дополнительное образование</a></li>
+            </ul>
           </li>
           <li class="nav__item">
             <a href="index.html#team" class="nav__link">Команда</a>
@@ -510,26 +524,9 @@
               <span class="event-hero__title-accent">День открытых дверей</span><br />
               в&nbsp;Центре «ДомСо-Вершение»
             </h1>
-            <p class="event-hero__lead">
+            <p class="event-hero__lead" style="margin-bottom: 28px;">
               23&nbsp;декабря приглашаем вас провести несколько часов в&nbsp;кругу интересных людей, единомышленников и&nbsp;специалистов.
             </p>
-            <p class="event-hero__sub">
-              В&nbsp;преддверии нового года хочется встретиться, поделиться опытом и&nbsp;идеями, обсудить перспективы развития и&nbsp;открыть новые возможности для&nbsp;сотрудничества.
-            </p>
-
-            <div class="event-hero__actions">
-              <a href="#register" class="btn btn--primary">
-                Записаться на встречу
-              </a>
-              <a
-                href="https://max.ru/join/hMPTyTdJqh2KjiC1d2_wDgs33jvx0x0xUAZ-frsTuho"
-                class="btn btn--outline"
-                target="_blank"
-                rel="noopener"
-              >
-                Написать в&nbsp;MAX
-              </a>
-            </div>
 
             <p class="event-hero__directions-label">Ключевые направления Дома</p>
             <div class="event-hero__directions">
