@@ -88,22 +88,75 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/Dom.So-Vershenie@yandex.ru';
+
+  const sendFormToEmail = async (form, subject) => {
+    const fd = new FormData(form);
+    const payload = {
+      _subject: subject,
+      _template: 'table',
+      _captcha: 'false',
+      Страница: window.location.href
+    };
+    const labels = {
+      name: 'Имя',
+      phone: 'Телефон',
+      email: 'Email',
+      request: 'Запрос',
+      service: 'Направление',
+      comment: 'Комментарий',
+      pdn: 'Согласие на обработку ПДн',
+      promo: 'Согласие на рассылку'
+    };
+    fd.forEach((value, key) => {
+      const label = labels[key] || key;
+      payload[label] = value === 'on' ? 'Да' : String(value).trim();
+    });
+    if (!fd.has('promo') && form.querySelector('input[name="promo"]')) {
+      payload['Согласие на рассылку'] = 'Нет';
+    }
+
+    const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  };
+
   if (bookingForm) {
-    bookingForm.addEventListener('submit', (e) => {
+    bookingForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = bookingForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn ? submitBtn.textContent : 'Отправить заявку';
       if (submitBtn) {
-        submitBtn.textContent = 'Заявка отправлена ✓';
+        submitBtn.textContent = 'Отправка…';
         submitBtn.disabled = true;
       }
-      setTimeout(() => {
-        bookingForm.reset();
+      try {
+        await sendFormToEmail(bookingForm, 'Онлайн-запись с сайта ДОМСО-ВЕРШЕНИЕ');
+        if (submitBtn) submitBtn.textContent = 'Заявка отправлена ✓';
+        setTimeout(() => {
+          bookingForm.reset();
+          if (submitBtn) {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+          }
+          closeModal();
+        }, 1400);
+      } catch (err) {
         if (submitBtn) {
-          submitBtn.textContent = 'Отправить заявку';
-          submitBtn.disabled = false;
+          submitBtn.textContent = 'Ошибка отправки';
+          setTimeout(() => {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+          }, 2200);
         }
-        closeModal();
-      }, 1200);
+      }
     });
   }
 
@@ -404,30 +457,42 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Lead & Subscribe forms feedback
-  const attachFormFeedback = (formId, successText) => {
+  // Lead & Subscribe forms submission to Dom.So-Vershenie@yandex.ru
+  const attachFormFeedback = (formId, successText, subject) => {
     const form = document.getElementById(formId);
     if (!form) return;
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = form.querySelector('button[type="submit"]');
       const originalText = submitBtn ? submitBtn.textContent : '';
       if (submitBtn) {
-        submitBtn.textContent = successText;
+        submitBtn.textContent = 'Отправка…';
         submitBtn.disabled = true;
       }
-      setTimeout(() => {
-        form.reset();
+      try {
+        await sendFormToEmail(form, subject);
+        if (submitBtn) submitBtn.textContent = successText;
+        setTimeout(() => {
+          form.reset();
+          if (submitBtn) {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+          }
+        }, 1800);
+      } catch (err) {
         if (submitBtn) {
-          submitBtn.textContent = originalText;
-          submitBtn.disabled = false;
+          submitBtn.textContent = 'Ошибка отправки';
+          setTimeout(() => {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+          }, 2200);
         }
-      }, 1800);
+      }
     });
   };
 
-  attachFormFeedback('lead-form', 'Заявка отправлена ✓');
-  attachFormFeedback('subscribe-form', 'Подписка оформлена ✓');
+  attachFormFeedback('lead-form', 'Заявка отправлена ✓', 'Новая заявка с сайта ДОМСО-ВЕРШЕНИЕ');
+  attachFormFeedback('subscribe-form', 'Подписка оформлена ✓', 'Новая подписка на новости ДОМСО-ВЕРШЕНИЕ');
 
   // Phone input focus mask (+7 (000) 000-00-00) & live formatting
   document.querySelectorAll('input[data-phone-mask]').forEach((input) => {
