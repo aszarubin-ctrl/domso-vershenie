@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>День открытых дверей — 23 декабря | ДОМСО-ВЕРШЕНИЕ</title>
+  <meta
+    name="description"
+    content="23 декабря с 13:00 до 16:00 приглашаем на День открытых дверей в Центре «ДомСо-Вершение» в Москве. Вход свободный!"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles-v4.css?v=2" />
+  <style>
+    /* Page-specific layout for open-day.html using the exact design tokens of styles-v4.css */
+    .event-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 64px 0 72px;
+      background-color: var(--color-white);
+    }
+
+    .event-hero__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .event-hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      margin-bottom: 18px;
+      border-radius: 30px;
+      background-color: #f4f7fb;
+      border: 1px solid rgba(44, 92, 156, 0.18);
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-blue);
+    }
+
+    .event-hero__badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #6B9E41;
+      flex-shrink: 0;
+    }
+
+    .event-hero__title {
+      margin: 0 0 20px;
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 3.2vw, 44px);
+      font-weight: 800;
+      line-height: 1.12;
+      text-transform: uppercase;
+      color: var(--color-navy);
+    }
+
+    .event-hero__title-accent {
+      color: var(--color-blue);
+    }
+
+    .event-hero__lead {
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--color-navy);
+      max-width: 580px;
+    }
+
+    .event-hero__sub {
+      margin: 0 0 28px;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--color-navy-muted);
+      max-width: 580px;
+    }
+
+    .event-hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .event-hero__directions-label {
+      margin: 0 0 12px;
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-blue);
+    }
+
+    .event-hero__directions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .event-hero__dir-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--color-navy);
+    }
+
+    .event-hero__dir-item::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #5c88c4;
+      flex-shrink: 0;
+    }
+
+    /* Right summary card */
+    .event-card {
+      position: relative;
+      overflow: hidden;
+      padding: 32px;
+      border-radius: var(--radius-card);
+      background: linear-gradient(135deg, var(--color-blue) 0%, #1d4479 58%, var(--color-navy) 100%);
+      color: var(--color-white);
+      box-shadow: 0 18px 42px rgba(1, 20, 46, 0.16);
+    }
+
+    .event-card__wave {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .event-card__inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 16px;
+    }
+
+    .event-card__heading {
+      margin: 0 0 4px;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .event-card__row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .event-card__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--color-white);
+      flex-shrink: 0;
+    }
+
+    .event-card__meta-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 2px;
+    }
+
+    .event-card__meta-val {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--color-white);
+    }
+
+    .event-card__free {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background-color: #7d9236;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--color-white);
+      text-align: center;
+    }
+
+    /* Program section */
+    .event-program {
+      padding: 76px 0;
+      background-color: #f4f7fb;
+      border-top: 1px solid rgba(44, 92, 156, 0.1);
+      border-bottom: 1px solid rgba(44, 92, 156, 0.1);
+    }
+
+    .event-program__grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .event-point {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px;
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .event-point:hover {
+      transform: translateY(-2px);
+      border-color: rgba(44, 92, 156, 0.36);
+      box-shadow: 0 6px 16px rgba(1, 20, 46, 0.05);
+    }
+
+    .event-point__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: #f4f7fb;
+      color: var(--color-blue);
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .event-point__text {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--color-navy);
+    }
+
+    .event-quote-box {
+      padding: 28px 32px;
+      background-color: var(--color-white);
+      border: 1px solid rgba(44, 92, 156, 0.22);
+      border-left: 4px solid var(--color-blue);
+      border-radius: var(--radius-card);
+    }
+
+    .event-quote-box p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--color-navy);
+    }
+
+    /* Audience & Manifesto section */
+    .event-invite {
+      padding: 76px 0 36px;
+      background-color: var(--color-white);
+    }
+
+    .event-invite__box {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 36px;
+      align-items: center;
+      padding: 40px 44px;
+      background-color: #f4f7fb;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+    }
+
+    .event-invite__title {
+      margin: 0 0 14px;
+      font-family: var(--font-heading);
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 800;
+      line-height: 1.22;
+      text-transform: uppercase;
+      color: var(--color-navy);
+    }
+
+    .event-invite__text {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--color-navy-muted);
+    }
+
+    .event-invite__text:last-child {
+      margin-bottom: 0;
+      color: var(--color-navy);
+      font-weight: 500;
+    }
+
+    .event-invite__motto {
+      padding: 28px 26px;
+      border-radius: var(--radius-card);
+      background: linear-gradient(135deg, var(--color-blue) 0%, #1d4479 58%, var(--color-navy) 100%);
+      color: var(--color-white);
+      text-align: center;
+    }
+
+    .event-invite__motto-label {
+      display: block;
+      margin-bottom: 10px;
+      font-family: var(--font-heading);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .event-invite__motto-text {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: clamp(18px, 1.9vw, 23px);
+      font-weight: 800;
+      line-height: 1.28;
+      text-transform: uppercase;
+      color: var(--color-white);
+    }
+
+    .event-register {
+      padding: 36px 0 84px;
+      background-color: var(--color-white);
+    }
+
+    .event-register__details {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    @media (max-width: 1024px) {
+      .event-hero__grid,
+      .event-invite__box {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .event-program__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .event-hero {
+        padding: 40px 0 52px;
+      }
+
+      .event-card {
+        padding: 24px 20px;
+      }
+
+      .event-program {
+        padding: 56px 0;
+      }
+
+      .event-program__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .event-invite__box {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Основная шапка и меню -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo" aria-label="ДОМСо-Вершение — на главную">
+        <img
+          src="logo-horizontal.svg?v=2"
+          alt="ДОМСо-Вершение"
+          class="header__logo-img"
+        />
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Главное меню">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a href="index.html#directions" class="nav__link">Направления</a>
+          </li>
+          <li class="nav__item">
+            <a href="index.html#team" class="nav__link">Команда</a>
+          </li>
+          <li class="nav__item">
+            <a href="index.html#reviews" class="nav__link">Отзывы</a>
+          </li>
+          <li class="nav__item">
+            <a href="#register" class="nav__link">Регистрация</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <a
+          href="https://max.ru/join/hMPTyTdJqh2KjiC1d2_wDgs33jvx0x0xUAZ-frsTuho"
+          class="header__max-icon"
+          target="_blank"
+          rel="noopener"
+          aria-label="Написать в MAX"
+          title="Написать в MAX"
+        >
+          <svg viewBox="0 0 40 40" width="30" height="30" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="maxIconGrad" x1="6" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2c5c9c" />
+                <stop offset="52%" stop-color="#2c5c9c" />
+                <stop offset="100%" stop-color="#01142e" />
+              </linearGradient>
+            </defs>
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M20.2 6C12.4 6 6.2 12.1 6.2 19.8C6.2 23.5 7.5 26.9 9.7 29.8C10.3 30.7 10.6 31.9 10.2 33.2C10.1 33.6 10.5 34 10.9 33.9C13.1 33.4 15.1 32.5 16.7 33C17.8 33.4 19 33.5 20.2 33.5C28 33.5 34.2 27.4 34.2 19.8C34.2 12.1 28 6 20.2 6ZM20.2 12.5C24.3 12.5 27.5 15.8 27.5 19.8C27.5 23.9 24.3 27 20.2 27C19 27 17.8 26.7 16.9 26.2C16 25.8 14.9 26 14.1 26.6C13.5 25.4 12.9 23.9 12.9 19.8C12.9 15.8 16.1 12.5 20.2 12.5Z"
+              fill="url(#maxIconGrad)"
+            />
+          </svg>
+        </a>
+        <a
+          href="https://clck.ru/3EymJ4"
+          class="btn btn--primary header__cta"
+          target="_blank"
+          rel="noopener"
+        >
+          Онлайн-запись
+        </a>
+
+        <button
+          type="button"
+          class="burger"
+          id="burger-btn"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Первый экран события -->
+    <section class="event-hero" aria-labelledby="event-title">
+      <div class="container">
+        <div class="event-hero__grid">
+          <div>
+            <span class="event-hero__badge">
+              <span class="event-hero__badge-dot" aria-hidden="true"></span>
+              23&nbsp;декабря · 13:00–16:00 · Вход свободный
+            </span>
+            <h1 class="event-hero__title" id="event-title">
+              <span class="event-hero__title-accent">День открытых дверей</span><br />
+              в&nbsp;Центре «ДомСо-Вершение»
+            </h1>
+            <p class="event-hero__lead">
+              23&nbsp;декабря приглашаем вас провести несколько часов в&nbsp;кругу интересных людей, единомышленников и&nbsp;специалистов.
+            </p>
+            <p class="event-hero__sub">
+              В&nbsp;преддверии нового года хочется встретиться, поделиться опытом и&nbsp;идеями, обсудить перспективы развития и&nbsp;открыть новые возможности для&nbsp;сотрудничества.
+            </p>
+
+            <div class="event-hero__actions">
+              <a href="#register" class="btn btn--primary">
+                Записаться на встречу
+              </a>
+              <a
+                href="https://max.ru/join/hMPTyTdJqh2KjiC1d2_wDgs33jvx0x0xUAZ-frsTuho"
+                class="btn btn--outline"
+                target="_blank"
+                rel="noopener"
+              >
+                Написать в&nbsp;MAX
+              </a>
+            </div>
+
+            <p class="event-hero__directions-label">Ключевые направления Дома</p>
+            <div class="event-hero__directions">
+              <span class="event-hero__dir-item">Консультации</span>
+              <span class="event-hero__dir-item">Дополнительное образование</span>
+              <span class="event-hero__dir-item">Физкультурно-оздоровительные программы</span>
+            </div>
+          </div>
+
+          <aside class="event-card" aria-label="Детали мероприятия">
+            <svg class="event-card__wave" viewBox="0 0 600 460" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M-20 300C120 260 220 385 380 350C490 326 550 265 620 220" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.32" />
+              <path d="M-20 332C120 292 220 417 380 382C490 358 550 297 620 252" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.24" />
+              <path d="M-20 364C120 324 220 449 380 414C490 390 550 329 620 284" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.16" />
+            </svg>
+
+            <div class="event-card__inner">
+              <p class="event-card__heading">Когда и&nbsp;где встречаемся</p>
+
+              <div class="event-card__row">
+                <span class="event-card__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="event-card__meta-label">Дата</span>
+                  <p class="event-card__meta-val">23&nbsp;декабря</p>
+                </div>
+              </div>
+
+              <div class="event-card__row">
+                <span class="event-card__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="event-card__meta-label">Время</span>
+                  <p class="event-card__meta-val">С&nbsp;13:00 до&nbsp;16:00</p>
+                </div>
+              </div>
+
+              <div class="event-card__row">
+                <span class="event-card__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="event-card__meta-label">Адрес</span>
+                  <p class="event-card__meta-val">
+                    «ДомСо-Вершение Центр инноваций и&nbsp;оздоровительных технологий», г.&nbsp;Москва, Ленинградский проспект 7с1, этаж&nbsp;2, кабинет&nbsp;220
+                  </p>
+                </div>
+              </div>
+
+              <div class="event-card__free">
+                Вход свободный! Приходи с&nbsp;друзьями!
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Программа встречи -->
+    <section class="event-program" aria-labelledby="program-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-header__eyebrow">Программа встречи</span>
+          <h2 class="section-header__title" id="program-title">Что вас ждёт</h2>
+        </div>
+
+        <div class="event-program__grid">
+          <article class="event-point">
+            <span class="event-point__num">01</span>
+            <p class="event-point__text">Знакомство со&nbsp;специалистами Центра, их направлениями и&nbsp;проектами.</p>
+          </article>
+          <article class="event-point">
+            <span class="event-point__num">02</span>
+            <p class="event-point__text">Живое общение и&nbsp;обмен опытом.</p>
+          </article>
+          <article class="event-point">
+            <span class="event-point__num">03</span>
+            <p class="event-point__text">Обсуждение идей и&nbsp;стратегий развития на&nbsp;2027&nbsp;год.</p>
+          </article>
+          <article class="event-point">
+            <span class="event-point__num">04</span>
+            <p class="event-point__text">Новые знакомства и&nbsp;возможности для&nbsp;совместных проектов.</p>
+          </article>
+          <article class="event-point">
+            <span class="event-point__num">05</span>
+            <p class="event-point__text">Небольшой фуршет в&nbsp;уютной атмосфере.</p>
+          </article>
+        </div>
+
+        <div class="event-quote-box">
+          <p>
+            Поговорим о&nbsp;том, чем мы можем быть полезны друг другу, что можем создать вместе, куда хотим двигаться дальше и&nbsp;для&nbsp;чего / для&nbsp;кого мы всё это делаем.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Кого приглашаем -->
+    <section class="event-invite" aria-labelledby="invite-title">
+      <div class="container">
+        <div class="event-invite__box">
+          <div>
+            <h2 class="event-invite__title" id="invite-title">Кого мы приглашаем</h2>
+            <p class="event-invite__text">
+              Приглашаем партнёров, единомышленников, специалистов, студентов, кто ищет новые знания и&nbsp;всех, кому интересно познакомиться с&nbsp;нашим Центром, его деятельностью.
+            </p>
+            <p class="event-invite__text">
+              В&nbsp;лёгкой и&nbsp;непринуждённой атмосфере встречаемся, знакомимся, вдохновляемся и&nbsp;делимся идеями!
+            </p>
+          </div>
+
+          <div class="event-invite__motto">
+            <span class="event-invite__motto-label">23 декабря · Москва</span>
+            <p class="event-invite__motto-text">
+              Открытые двери&nbsp;—<br />открытые возможности!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Форма регистрации на День открытых дверей -->
+    <section class="event-register" id="register" aria-labelledby="register-title">
+      <div class="container">
+        <div class="lead-box">
+          <svg class="lead-box__wave" viewBox="0 0 1200 420" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M-20 220C160 180 290 315 480 295C670 275 820 130 1010 150C1100 160 1160 135 1220 95" stroke="#ffffff" stroke-width="2.4" stroke-opacity="0.46" />
+            <path d="M-20 252C160 212 290 347 480 327C670 307 820 162 1010 182C1100 192 1160 167 1220 127" stroke="#ffffff" stroke-width="2.2" stroke-opacity="0.38" />
+            <path d="M-20 284C160 244 290 379 480 359C670 339 820 194 1010 214C1100 224 1160 199 1220 159" stroke="#ffffff" stroke-width="2" stroke-opacity="0.32" />
+            <path d="M-20 316C160 276 290 411 480 391C670 371 820 226 1010 246C1100 256 1160 231 1220 191" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.24" />
+            <path d="M-20 348C160 308 290 443 480 423C670 403 820 258 1010 278C1100 288 1160 263 1220 223" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.18" />
+          </svg>
+
+          <div class="lead-box__info">
+            <span class="lead-box__eyebrow">Регистрация на встречу</span>
+            <h2 class="lead-box__title" id="register-title">
+              Приходите 23&nbsp;декабря!
+            </h2>
+            <p class="lead-box__desc">
+              Вход свободный — оставьте контакты, чтобы мы подготовили для вас место и&nbsp;напомнили о&nbsp;встрече
+            </p>
+            <div class="event-register__details">
+              <span><strong>Когда:</strong> 23&nbsp;декабря, с&nbsp;13:00 до&nbsp;16:00</span>
+              <span><strong>Где:</strong> г.&nbsp;Москва, Ленинградский проспект 7с1, этаж&nbsp;2, кабинет&nbsp;220</span>
+            </div>
+          </div>
+
+          <form class="lead-form" id="open-day-form">
+            <div class="lead-form__fields">
+              <div class="lead-form__row">
+                <label class="lead-form__field">
+                  <input type="text" name="name" placeholder=" " required />
+                  <span class="lead-form__label">Имя</span>
+                </label>
+                <label class="lead-form__field">
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder=" "
+                    data-phone-mask
+                    data-placeholder-mask="+7 (000) 000-00-00"
+                    required
+                  />
+                  <span class="lead-form__label">Телефон</span>
+                </label>
+              </div>
+              <label class="lead-form__field">
+                <input type="text" name="comment" placeholder=" " />
+                <span class="lead-form__label">Комментарий или сколько друзей придёт с вами</span>
+              </label>
+            </div>
+
+            <div class="lead-form__consents">
+              <label class="consent-check">
+                <input type="checkbox" name="pdn" required />
+                <span>
+                  Я&nbsp;даю <a href="index.html#legal-pdn">согласие на&nbsp;обработку персональных данных</a> и&nbsp;ознакомлен(а) с&nbsp;<a href="index.html#legal-policy">Политикой обработки персональных данных</a>
+                </span>
+              </label>
+              <label class="consent-check">
+                <input type="checkbox" name="promo" />
+                <span>
+                  Я&nbsp;даю <a href="index.html#legal-promo">согласие на&nbsp;получение информационной рассылки</a>
+                </span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn--primary lead-form__submit">
+              Записаться на День открытых дверей
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--brand">
+          <a href="index.html" class="footer__logo" aria-label="ДОМСо-Вершение — на главную">
+            <img
+              src="logo-white.svg"
+              alt="ДОМСо-Вершение"
+              class="footer__logo-img"
+            />
+          </a>
+          <p class="footer__legal-name">
+            ООО «ДОМСО-ВЕРШЕНИЕ ЦЕНТР ИННОВАЦИЙ И&nbsp;ОЗДОРОВИТЕЛЬНЫХ ТЕХНОЛОГИЙ»
+          </p>
+          <p class="footer__meta">
+            ИНН: 7706805602<br />
+            ОГРН: 1147746059790<br />
+            Юридический адрес: 125040, г.&nbsp;Москва, вн.тер.г. муниципальный округ Беговой. Ленинградский проспект, дом&nbsp;7, строение&nbsp;1, пом.&nbsp;1/2
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">Консультации: работа с&nbsp;телом и&nbsp;состоянием</h3>
+          <ul class="footer__list">
+            <li><a href="https://so-vershenie.ru/cons2.html" target="_blank" rel="noopener">Методы восстановления функционального единства организма</a></li>
+            <li><a href="https://so-vershenie.ru/verb.html" target="_blank" rel="noopener">Определение врождённых способностей</a></li>
+            <li><a href="https://so-vershenie.ru/complex.html" target="_blank" rel="noopener">Комплексные услуги Роландса Лагоцкиса</a></li>
+          </ul>
+
+          <h3 class="footer__heading footer__heading--spaced">Физкультурно-оздоровительное направление</h3>
+          <ul class="footer__list">
+            <li><a href="https://so-vershenie.ru/cons1.html" target="_blank" rel="noopener">Функциональное мышечное тестирование</a></li>
+            <li><a href="https://so-vershenie.ru/getcourse.html" target="_blank" rel="noopener">Интенсив «Здоровая спина+»</a></li>
+            <li><a href="https://so-vershenie.ru/sprt.html" target="_blank" rel="noopener">Экспресс-курс «Комплекс развития гибкости»</a></li>
+            <li><a href="https://so-vershenie.ru/sprt.html" target="_blank" rel="noopener">Телесно-ориентированные практики</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">Дополнительное образование</h3>
+          <ul class="footer__list">
+            <li><a href="https://obr-dom.ru/" target="_blank" rel="noopener">Профессиональная переподготовка, повышение квалификации</a></li>
+            <li><a href="https://so-vershenie.ru/sem.html" target="_blank" rel="noopener">Тематические семинары и&nbsp;лекции</a></li>
+            <li><a href="schedule-dec-2026.pdf" target="_blank" rel="noopener">Расписание программ и&nbsp;семинаров</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">О&nbsp;центре</h3>
+          <ul class="footer__list footer__list--compact">
+            <li><a href="index.html#team">Команда</a></li>
+            <li><a href="index.html#reviews">Отзывы</a></li>
+            <li><a href="index.html#contacts">Контакты</a></li>
+          </ul>
+
+          <h3 class="footer__heading footer__heading--spaced">Контакты и&nbsp;соцсети</h3>
+          <p class="footer__contact-text">
+            125040, г.&nbsp;Москва, Ленинградский пр., д.&nbsp;7, стр.&nbsp;1, оф.&nbsp;220
+          </p>
+          <ul class="footer__list footer__list--compact">
+            <li><a href="tel:+79850802911">+7&nbsp;(985)&nbsp;08-02-911</a></li>
+            <li><a href="tel:+74992571036">+7&nbsp;(499)&nbsp;25-71-036</a></li>
+            <li><a href="mailto:Dom.So-Vershenie@yandex.ru">Dom.So-Vershenie@yandex.ru</a></li>
+          </ul>
+
+          <div class="footer__socials">
+            <a href="https://vk.com/" class="footer__social-link" target="_blank" rel="noopener">Группа в&nbsp;VK</a>
+            <a href="https://max.ru/join/hMPTyTdJqh2KjiC1d2_wDgs33jvx0x0xUAZ-frsTuho" class="footer__social-link" target="_blank" rel="noopener">Группа в&nbsp;MAX</a>
+          </div>
+          <a href="https://max.ru/join/hMPTyTdJqh2KjiC1d2_wDgs33jvx0x0xUAZ-frsTuho" class="btn btn--primary footer__max-cta" target="_blank" rel="noopener">
+            Написать в&nbsp;MAX
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy;&nbsp;ДОМСО-ВЕРШЕНИЕ, 2018–2026.<br />Все права защищены.</p>
+        <div class="footer__legal-links">
+          <div class="footer__legal-col">
+            <a href="index.html#legal-policy">Политика обработки персональных данных</a>
+            <a href="index.html#legal-pdn">Согласие на&nbsp;обработку персональных данных</a>
+          </div>
+          <div class="footer__legal-col">
+            <a href="index.html#legal-promo">Согласие на&nbsp;получение информационной рассылки</a>
+            <a href="index.html#legal-cookies">Политика использования файлов cookies</a>
+          </div>
+          <div class="footer__legal-col">
+            <a href="index.html#legal-offer">Публичная оферта</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

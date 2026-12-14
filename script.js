@@ -493,6 +493,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   attachFormFeedback('lead-form', 'Заявка отправлена ✓', 'Новая заявка с сайта ДОМСО-ВЕРШЕНИЕ');
   attachFormFeedback('subscribe-form', 'Подписка оформлена ✓', 'Новая подписка на новости ДОМСО-ВЕРШЕНИЕ');
+  attachFormFeedback('open-day-form', 'Вы записаны ✓', 'Регистрация на День открытых дверей (23 декабря)');
 
   // Phone input focus mask (+7 (000) 000-00-00) & live formatting
   document.querySelectorAll('input[data-phone-mask]').forEach((input) => {
