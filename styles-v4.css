@@ -2031,6 +2031,8 @@ button {
 .lead-form {
   position: relative;
   z-index: 1;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .lead-box__eyebrow {
@@ -2094,6 +2096,7 @@ button {
 }
 
 .lead-form {
+  width: 100%;
   padding: 32px;
   background: rgba(255, 255, 255, 0.12);
   -webkit-backdrop-filter: blur(5px);
@@ -2224,6 +2227,9 @@ button {
 
 .lead-form__submit {
   width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
   background: linear-gradient(90deg, var(--color-navy) 0%, var(--color-blue) 50%, var(--color-navy) 100%);
 }
 
@@ -2812,7 +2818,7 @@ button {
   .lead-box,
   .lead-box--subscribe,
   .faq__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 
@@ -2942,7 +2948,7 @@ button {
   .lead-form__row,
   .subscribe-form__row,
   .footer__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .team-card,
@@ -2957,6 +2963,10 @@ button {
 
   .lead-form {
     padding: 24px 18px;
+  }
+
+  .lead-form__submit {
+    padding: 13px 16px;
   }
 
   .subscribe-box {
