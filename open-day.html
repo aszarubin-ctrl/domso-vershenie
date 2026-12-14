@@ -107,8 +107,8 @@
 
     .event-hero__directions {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px 26px;
+      flex-wrap: nowrap;
+      gap: 12px 18px;
       padding-top: 22px;
       border-top: 1px solid var(--color-border);
     }
@@ -116,9 +116,10 @@
     .event-hero__dir-item {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      font-size: 13.5px;
+      gap: 7px;
+      font-size: 12px;
       font-weight: 600;
+      white-space: nowrap;
       color: var(--color-navy);
     }
 
@@ -208,24 +209,6 @@
       font-weight: 600;
       line-height: 1.45;
       color: var(--color-white);
-    }
-
-    .event-card__free {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 4px;
-      padding: 12px 18px;
-      border-radius: 12px;
-      background-color: #7d9236;
-      font-family: var(--font-heading);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--color-white);
-      text-align: center;
     }
 
     /* Program section */
@@ -380,6 +363,16 @@
       font-size: 13.5px;
       line-height: 1.5;
       color: rgba(255, 255, 255, 0.9);
+    }
+
+    @media (max-width: 1180px) {
+      .event-hero__directions {
+        flex-wrap: wrap;
+      }
+
+      .event-hero__dir-item {
+        white-space: normal;
+      }
     }
 
     @media (max-width: 1024px) {
@@ -587,10 +580,6 @@
                     «ДомСо-Вершение Центр инноваций и&nbsp;оздоровительных технологий», г.&nbsp;Москва, Ленинградский проспект 7с1, этаж&nbsp;2, кабинет&nbsp;220
                   </p>
                 </div>
-              </div>
-
-              <div class="event-card__free">
-                Вход свободный! Приходи с&nbsp;друзьями!
               </div>
             </div>
           </aside>
