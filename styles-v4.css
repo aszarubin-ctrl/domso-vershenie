@@ -2751,6 +2751,35 @@ button {
     color: var(--color-navy-muted);
   }
 
+  .nav__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .nav__social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border: 1px solid rgba(44, 92, 156, 0.35);
+    border-radius: var(--radius-btn);
+    background-color: var(--color-white);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-navy);
+    text-decoration: none;
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+  }
+
+  .nav__social-link:hover {
+    background-color: var(--color-blue);
+    border-color: var(--color-blue);
+    color: var(--color-white);
+  }
+
   .hero__content {
     width: 100%;
     max-width: none;
