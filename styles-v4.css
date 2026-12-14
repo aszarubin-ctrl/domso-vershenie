@@ -390,6 +390,23 @@ button {
   font-size: 13px;
 }
 
+.header__max-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: transform var(--transition), opacity var(--transition), box-shadow var(--transition);
+}
+
+.header__max-icon:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+  box-shadow: 0 6px 16px rgba(91, 91, 246, 0.28);
+}
+
 .burger {
   display: none;
   flex-direction: column;
@@ -2748,8 +2765,9 @@ button {
     font-size: 13px;
   }
 
-  .header__max-cta {
-    display: none;
+  .header__max-icon {
+    width: 34px;
+    height: 34px;
   }
 
   .hero__facts {
