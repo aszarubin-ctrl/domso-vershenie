@@ -2822,6 +2822,10 @@ button {
     gap: 32px;
   }
 
+  .lead-box--subscribe .lead-box__info {
+    order: -1;
+  }
+
   .faq__visual {
     position: static;
     height: 360px;
