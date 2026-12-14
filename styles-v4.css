@@ -285,13 +285,13 @@ button {
 }
 
 .header__logo-img {
-  height: 76px;
+  height: 62px;
   width: auto;
   transition: height 0.24s ease;
 }
 
 .header.is-scrolled .header__logo-img {
-  height: 46px;
+  height: 44px;
 }
 
 .nav__list {
