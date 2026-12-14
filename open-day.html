@@ -283,8 +283,8 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 12px;
-      padding: 16px 22px;
+      gap: 8px;
+      padding: 14px 22px 16px;
       background: rgba(255, 255, 255, 0.54);
       -webkit-backdrop-filter: blur(12px) saturate(160%);
       backdrop-filter: blur(12px) saturate(160%);
@@ -309,6 +309,22 @@
       background: rgba(255, 255, 255, 0.66);
       border-color: rgba(44, 92, 156, 0.36);
       box-shadow: 0 6px 16px rgba(1, 20, 46, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    .event-point__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .event-point__icon svg {
+      width: 44px;
+      height: 44px;
+      display: block;
+      overflow: visible;
     }
 
     .event-point__text {
@@ -664,6 +680,44 @@
 
     <!-- Программа встречи -->
     <section class="event-program" aria-labelledby="program-title">
+      <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;">
+        <defs>
+          <radialGradient id="ep-sphere-blue" cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#7eb0eb"/>
+            <stop offset="54%" stop-color="#2c5c9c"/>
+            <stop offset="100%" stop-color="#0b2346"/>
+          </radialGradient>
+          <radialGradient id="ep-sphere-sky" cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#f5faff"/>
+            <stop offset="56%" stop-color="#b4d3f5"/>
+            <stop offset="100%" stop-color="#699ad3"/>
+          </radialGradient>
+          <radialGradient id="ep-sphere-green" cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#bcd676"/>
+            <stop offset="58%" stop-color="#7d9236"/>
+            <stop offset="100%" stop-color="#485918"/>
+          </radialGradient>
+          <linearGradient id="ep-glass" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.86"/>
+            <stop offset="50%" stop-color="#eef4fc" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#dce7f7" stop-opacity="0.74"/>
+          </linearGradient>
+          <linearGradient id="ep-glass-border" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+            <stop offset="50%" stop-color="#8bb0de" stop-opacity="0.52"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.88"/>
+          </linearGradient>
+          <linearGradient id="ep-ribbon" x1="4" y1="42" x2="60" y2="20" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#78a8e3" stop-opacity="0.52"/>
+            <stop offset="48%" stop-color="#2c5c9c" stop-opacity="0.88"/>
+            <stop offset="100%" stop-color="#1a3f73" stop-opacity="0.82"/>
+          </linearGradient>
+          <filter id="ep-shadow" x="-25%" y="-25%" width="150%" height="160%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#173a6b" flood-opacity="0.14"/>
+          </filter>
+        </defs>
+      </svg>
+
       <div class="container">
         <div class="section-header">
           <h2 class="section-header__title" id="program-title">Что вас ждёт на&nbsp;встрече</h2>
@@ -680,18 +734,88 @@
 
           <div class="event-program__cards">
             <article class="event-point">
+              <span class="event-point__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M4 37 C16 44 26 23 40 31 C49 36 55 24 60 22 L60 28 C54 31 48 42 39 37 C26 29 16 50 4 43 Z" fill="url(#ep-ribbon)"/>
+                  <circle cx="17" cy="21" r="6" fill="url(#ep-sphere-sky)"/>
+                  <circle cx="49" cy="43" r="5.5" fill="url(#ep-sphere-green)"/>
+                  <g filter="url(#ep-shadow)">
+                    <rect x="15" y="14" width="34" height="36" rx="10" fill="url(#ep-glass)" stroke="url(#ep-glass-border)" stroke-width="1.4"/>
+                    <circle cx="32" cy="27" r="5.2" fill="#2c5c9c"/>
+                    <path d="M22.5 41.5 C22.5 36.2 26.8 33.5 32 33.5 C37.2 33.5 41.5 36.2 41.5 41.5" stroke="#2c5c9c" stroke-width="2.4" stroke-linecap="round" fill="#2c5c9c" fill-opacity="0.16"/>
+                  </g>
+                  <circle cx="48" cy="17" r="4.5" fill="url(#ep-sphere-blue)"/>
+                  <circle cx="15" cy="46" r="3.2" fill="url(#ep-sphere-sky)"/>
+                </svg>
+              </span>
               <p class="event-point__text">Знакомство со&nbsp;специалистами Центра, их направлениями и&nbsp;проектами</p>
             </article>
             <article class="event-point">
+              <span class="event-point__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M5 42 C18 35 28 47 43 38 C50 34 55 31 59 32 L59 37 C54 36 49 39 42 43 C27 52 17 40 5 47 Z" fill="url(#ep-ribbon)" opacity="0.65"/>
+                  <circle cx="16" cy="20" r="6.5" fill="url(#ep-sphere-sky)"/>
+                  <path d="M26 14 H48 C51.3 14 54 16.7 54 20 V33 C54 36.3 51.3 39 48 39 H42 L36 44 V39 H26 C22.7 39 20 36.3 20 33 V20 C20 16.7 22.7 14 26 14 Z" fill="url(#ep-sphere-blue)" opacity="0.9"/>
+                  <g filter="url(#ep-shadow)">
+                    <path d="M15 20 H37 C40.3 20 43 22.7 43 26 V38 C43 41.3 40.3 44 37 44 H23 L17 49 V44 H15 C11.7 44 9 41.3 9 38 V26 C9 22.7 11.7 20 15 20 Z" fill="url(#ep-glass)" stroke="url(#ep-glass-border)" stroke-width="1.4"/>
+                    <circle cx="20" cy="32" r="2.2" fill="#2c5c9c"/>
+                    <circle cx="26" cy="32" r="2.2" fill="#5c88c4"/>
+                    <circle cx="32" cy="32" r="2.2" fill="#7d9236"/>
+                  </g>
+                  <circle cx="50" cy="44" r="5" fill="url(#ep-sphere-green)"/>
+                  <circle cx="48" cy="14" r="3" fill="url(#ep-sphere-sky)"/>
+                </svg>
+              </span>
               <p class="event-point__text">Живое общение и&nbsp;обмен опытом</p>
             </article>
             <article class="event-point">
+              <span class="event-point__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M5 40 C17 46 28 28 41 34 C49 38 55 28 59 24 L59 30 C54 34 48 43 40 39 C27 33 17 51 5 45 Z" fill="url(#ep-ribbon)"/>
+                  <circle cx="47" cy="46" r="5.5" fill="url(#ep-sphere-blue)"/>
+                  <circle cx="15" cy="20" r="5" fill="url(#ep-sphere-sky)"/>
+                  <g filter="url(#ep-shadow)">
+                    <rect x="13" y="14" width="38" height="36" rx="10" fill="url(#ep-glass)" stroke="url(#ep-glass-border)" stroke-width="1.4"/>
+                    <path d="M21 38 L29 31 L35 34 L43 23" stroke="#2c5c9c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="29" cy="31" r="2.6" fill="url(#ep-sphere-blue)"/>
+                  </g>
+                  <circle cx="44" cy="22" r="5.2" fill="url(#ep-sphere-green)"/>
+                  <circle cx="16" cy="45" r="3.4" fill="url(#ep-sphere-sky)"/>
+                </svg>
+              </span>
               <p class="event-point__text">Обсуждение идей и&nbsp;стратегий развития на&nbsp;2027&nbsp;год</p>
             </article>
             <article class="event-point">
+              <span class="event-point__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M6 34 C19 42 29 22 42 30 C49 35 54 27 58 24 L58 30 C53 33 48 40 41 35 C29 27 19 47 6 39 Z" fill="url(#ep-ribbon)"/>
+                  <circle cx="17" cy="24" r="7.5" fill="url(#ep-sphere-blue)"/>
+                  <circle cx="48" cy="22" r="6.5" fill="url(#ep-sphere-green)"/>
+                  <g filter="url(#ep-shadow)">
+                    <circle cx="32" cy="32" r="14" fill="url(#ep-glass)" stroke="url(#ep-glass-border)" stroke-width="1.5"/>
+                    <circle cx="32" cy="32" r="6" fill="url(#ep-sphere-sky)" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2"/>
+                  </g>
+                  <circle cx="45" cy="45" r="6.8" fill="url(#ep-sphere-sky)"/>
+                  <circle cx="17" cy="45" r="3.6" fill="url(#ep-sphere-green)"/>
+                </svg>
+              </span>
               <p class="event-point__text">Новые знакомства и&nbsp;возможности для&nbsp;совместных проектов</p>
             </article>
             <article class="event-point">
+              <span class="event-point__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M5 42 C18 35 28 47 43 38 C51 33 55 31 59 33 L59 38 C54 36 50 38 42 43 C28 52 17 40 5 47 Z" fill="url(#ep-ribbon)" opacity="0.85"/>
+                  <circle cx="49" cy="21" r="5" fill="url(#ep-sphere-sky)"/>
+                  <circle cx="15" cy="38" r="5.5" fill="url(#ep-sphere-blue)"/>
+                  <g filter="url(#ep-shadow)">
+                    <path d="M21 18 H43 L41 30 C40.2 35.2 36.5 38.5 32 38.5 C27.5 38.5 23.8 35.2 23 30 Z" fill="url(#ep-glass)" stroke="url(#ep-glass-border)" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M32 38.5 V48 M25 48 H39" stroke="#2c5c9c" stroke-width="2.4" stroke-linecap="round"/>
+                  </g>
+                  <path d="M36 24 C40 18 46 16 48 15 C47 21 43 25 36 24 Z" fill="url(#ep-sphere-green)"/>
+                  <circle cx="47" cy="45" r="4.6" fill="url(#ep-sphere-green)"/>
+                  <circle cx="18" cy="20" r="3.2" fill="url(#ep-sphere-sky)"/>
+                </svg>
+              </span>
               <p class="event-point__text">Небольшой фуршет в&nbsp;уютной атмосфере</p>
             </article>
           </div>
