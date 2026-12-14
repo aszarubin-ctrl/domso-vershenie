@@ -285,13 +285,13 @@ button {
 }
 
 .header__logo-img {
-  height: 84px;
+  height: 76px;
   width: auto;
   transition: height 0.24s ease;
 }
 
 .header.is-scrolled .header__logo-img {
-  height: 54px;
+  height: 48px;
 }
 
 .nav__list {
@@ -516,6 +516,13 @@ button {
 
 .hero__title-brand {
   color: var(--color-blue);
+}
+
+.hero__title-brand-img {
+  display: block;
+  width: min(100%, 490px);
+  height: auto;
+  margin-bottom: 10px;
 }
 
 .hero__subtitle {
