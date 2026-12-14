@@ -276,22 +276,22 @@ button {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  padding: 6px 0;
+  padding: 2px 0;
   transition: padding 0.24s ease;
 }
 
 .header.is-scrolled .header__logo {
-  padding: 4px 0;
+  padding: 2px 0;
 }
 
 .header__logo-img {
-  height: 76px;
+  height: 84px;
   width: auto;
   transition: height 0.24s ease;
 }
 
 .header.is-scrolled .header__logo-img {
-  height: 50px;
+  height: 54px;
 }
 
 .nav__list {
