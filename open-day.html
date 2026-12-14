@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles-v4.css?v=2" />
+  <link rel="stylesheet" href="styles-v4.css?v=7" />
   <style>
     /* Page-specific layout for open-day.html using the exact design tokens of styles-v4.css */
     .event-hero {
@@ -423,7 +423,7 @@
     <div class="container header__inner">
       <a href="index.html" class="header__logo" aria-label="ДОМСо-Вершение — на главную">
         <img
-          src="logo-horizontal.svg?v=2"
+          src="domso-vershenie-sun.svg"
           alt="ДОМСо-Вершение"
           class="header__logo-img"
         />
@@ -455,7 +455,7 @@
             <a href="index.html#reviews" class="nav__link">Отзывы</a>
           </li>
           <li class="nav__item">
-            <a href="#register" class="nav__link">Регистрация</a>
+            <a href="index.html#contacts" class="nav__link">Контакты</a>
           </li>
         </ul>
       </nav>
@@ -736,8 +736,8 @@
     </section>
   </main>
 
-  <!-- Подвал -->
-  <footer class="footer">
+  <!-- Футер -->
+  <footer class="footer" id="prices">
     <div class="container">
       <div class="footer__grid">
         <div class="footer__col footer__col--brand">
@@ -780,7 +780,7 @@
           <ul class="footer__list">
             <li><a href="https://obr-dom.ru/" target="_blank" rel="noopener">Профессиональная переподготовка, повышение квалификации</a></li>
             <li><a href="https://so-vershenie.ru/sem.html" target="_blank" rel="noopener">Тематические семинары и&nbsp;лекции</a></li>
-            <li><a href="schedule-dec-2026.pdf" target="_blank" rel="noopener">Расписание программ и&nbsp;семинаров</a></li>
+            <li><a href="https://so-vershenie.ru/web.html" target="_blank" rel="noopener">Расписание программ и&nbsp;семинаров</a></li>
           </ul>
         </div>
 
@@ -804,9 +804,9 @@
 
           <div class="footer__socials">
             <a href="https://vk.com/" class="footer__social-link" target="_blank" rel="noopener">Группа в&nbsp;VK</a>
-            <a href="https://max.ru/join/hMPTyTdJqh2KjiC1d2_wDgs33jvx0x0xUAZ-frsTuho" class="footer__social-link" target="_blank" rel="noopener">Группа в&nbsp;MAX</a>
+            <a href="https://max.ru/" class="footer__social-link" target="_blank" rel="noopener">Группа в&nbsp;MAX</a>
           </div>
-          <a href="https://max.ru/join/hMPTyTdJqh2KjiC1d2_wDgs33jvx0x0xUAZ-frsTuho" class="btn btn--primary footer__max-cta" target="_blank" rel="noopener">
+          <a href="https://max.ru/" class="btn btn--primary footer__max-cta" target="_blank" rel="noopener">
             Написать в&nbsp;MAX
           </a>
         </div>
@@ -816,12 +816,12 @@
         <p class="footer__copy">&copy;&nbsp;ДОМСО-ВЕРШЕНИЕ, 2018–2026.<br />Все права защищены.</p>
         <div class="footer__legal-links">
           <div class="footer__legal-col">
-            <a href="index.html#legal-policy">Политика обработки персональных данных</a>
-            <a href="index.html#legal-pdn">Согласие на&nbsp;обработку персональных данных</a>
+            <a href="index.html#legal-policy" id="legal-policy">Политика обработки персональных данных</a>
+            <a href="index.html#legal-pdn" id="legal-pdn">Согласие на&nbsp;обработку персональных данных</a>
           </div>
           <div class="footer__legal-col">
-            <a href="index.html#legal-promo">Согласие на&nbsp;получение информационной рассылки</a>
-            <a href="index.html#legal-cookies">Политика использования файлов cookies</a>
+            <a href="index.html#legal-promo" id="legal-promo">Согласие на&nbsp;получение информационной рассылки</a>
+            <a href="index.html#legal-cookies" id="legal-cookies">Политика использования файлов cookies</a>
           </div>
           <div class="footer__legal-col">
             <a href="index.html#legal-offer">Публичная оферта</a>
@@ -831,6 +831,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
