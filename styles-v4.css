@@ -2637,23 +2637,36 @@ button {
     display: flex;
   }
 
+  .header.is-menu-open {
+    background: var(--color-white);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
   .nav {
-    position: fixed;
-    top: 112px;
+    position: absolute;
+    top: calc(100% + 1px);
     left: 0;
     right: 0;
-    bottom: 0;
+    height: calc(100vh - var(--mobile-nav-top, 89px));
+    height: calc(100dvh - var(--mobile-nav-top, 89px));
     background-color: var(--color-white);
-    border-top: 1px solid var(--color-border);
+    border-top: 0;
     padding: 24px;
     overflow-y: auto;
-    transform: translateX(100%);
-    transition: transform 0.26s ease;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
     z-index: 95;
   }
 
   .nav.is-open {
-    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
   }
 
   .nav__list {

@@ -6,24 +6,35 @@ document.addEventListener('DOMContentLoaded', () => {
   const mainNav = document.getElementById('main-nav');
   const dropdownItems = document.querySelectorAll('.nav__item--dropdown');
 
+  const syncMobileNavOffset = () => {
+    if (!header) return;
+    const bottom = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+    document.documentElement.style.setProperty('--mobile-nav-top', `${bottom}px`);
+  };
+
   if (header) {
     const updateHeaderScroll = () => {
       header.classList.toggle('is-scrolled', window.scrollY > 40);
+      syncMobileNavOffset();
     };
     updateHeaderScroll();
     window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+    window.addEventListener('resize', syncMobileNavOffset, { passive: true });
   }
 
   if (topBar && topBarClose) {
     topBarClose.addEventListener('click', () => {
       topBar.hidden = true;
+      syncMobileNavOffset();
     });
   }
 
   // Mobile menu toggle
   if (burgerBtn && mainNav) {
     burgerBtn.addEventListener('click', () => {
+      syncMobileNavOffset();
       const isOpen = mainNav.classList.toggle('is-open');
+      if (header) header.classList.toggle('is-menu-open', isOpen);
       burgerBtn.classList.toggle('is-active', isOpen);
       burgerBtn.setAttribute('aria-expanded', String(isOpen));
       document.body.style.overflow = isOpen ? 'hidden' : '';
@@ -196,6 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (mainNav && mainNav.classList.contains('is-open')) {
         mainNav.classList.remove('is-open');
+        if (header) header.classList.remove('is-menu-open');
         if (burgerBtn) {
           burgerBtn.classList.remove('is-active');
           burgerBtn.setAttribute('aria-expanded', 'false');
@@ -210,6 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => {
       if (mainNav && mainNav.classList.contains('is-open')) {
         mainNav.classList.remove('is-open');
+        if (header) header.classList.remove('is-menu-open');
         if (burgerBtn) {
           burgerBtn.classList.remove('is-active');
           burgerBtn.setAttribute('aria-expanded', 'false');
