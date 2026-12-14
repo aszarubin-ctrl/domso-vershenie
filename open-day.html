@@ -181,11 +181,19 @@
       padding-bottom: 64px;
     }
 
-    .event-point {
+    .event-point-wrap {
+      position: -webkit-sticky;
       position: sticky;
       top: calc(100px + var(--card-i, 0) * 16px);
       z-index: calc(var(--card-i, 0) + 1);
       width: 100%;
+    }
+
+    .event-point {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      min-height: 126px;
       display: flex;
       flex-direction: row;
       align-items: center;
@@ -198,11 +206,21 @@
       border-radius: var(--radius-card);
       box-shadow: 0 8px 24px rgba(1, 20, 46, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       transform-origin: top center;
-      will-change: transform, filter;
+      will-change: transform;
       transition: background-color var(--transition), box-shadow var(--transition), border-color var(--transition);
     }
 
-    .event-point:nth-child(even) {
+    .event-point::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: #01142e;
+      opacity: var(--card-dim, 0);
+      pointer-events: none;
+    }
+
+    .event-point-wrap:nth-child(even) .event-point {
       background: #f4f7fb;
     }
 
@@ -504,11 +522,15 @@
       }
 
       .event-program__cards {
-        padding-bottom: 56px;
+        padding-bottom: 88px;
+      }
+
+      .event-point-wrap {
+        top: calc(82px + var(--card-i, 0) * 12px);
       }
 
       .event-point {
-        top: calc(82px + var(--card-i, 0) * 12px);
+        min-height: 122px;
         gap: 16px;
         padding: 18px 20px;
       }
@@ -714,7 +736,8 @@
         </div>
 
         <div class="event-program__cards">
-            <article class="event-point" style="--card-i: 0">
+            <div class="event-point-wrap" style="--card-i: 0">
+            <article class="event-point">
               <span class="event-point__icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none">
                   <path d="M4 37 C16 44 26 23 40 31 C49 36 55 24 60 22 L60 28 C54 31 48 42 39 37 C26 29 16 50 4 43 Z" fill="url(#ep-ribbon)"/>
@@ -731,7 +754,9 @@
               </span>
               <p class="event-point__text">Знакомство со&nbsp;специалистами Центра, их направлениями и&nbsp;проектами</p>
             </article>
-            <article class="event-point" style="--card-i: 1">
+            </div>
+            <div class="event-point-wrap" style="--card-i: 1">
+            <article class="event-point">
               <span class="event-point__icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none">
                   <path d="M5 42 C18 35 28 47 43 38 C50 34 55 31 59 32 L59 37 C54 36 49 39 42 43 C27 52 17 40 5 47 Z" fill="url(#ep-ribbon)" opacity="0.65"/>
@@ -749,7 +774,9 @@
               </span>
               <p class="event-point__text">Живое общение и&nbsp;обмен опытом</p>
             </article>
-            <article class="event-point" style="--card-i: 2">
+            </div>
+            <div class="event-point-wrap" style="--card-i: 2">
+            <article class="event-point">
               <span class="event-point__icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none">
                   <path d="M5 40 C17 46 28 28 41 34 C49 38 55 28 59 24 L59 30 C54 34 48 43 40 39 C27 33 17 51 5 45 Z" fill="url(#ep-ribbon)"/>
@@ -766,7 +793,9 @@
               </span>
               <p class="event-point__text">Обсуждение идей и&nbsp;стратегий развития на&nbsp;2027&nbsp;год</p>
             </article>
-            <article class="event-point" style="--card-i: 3">
+            </div>
+            <div class="event-point-wrap" style="--card-i: 3">
+            <article class="event-point">
               <span class="event-point__icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none">
                   <path d="M6 34 C19 42 29 22 42 30 C49 35 54 27 58 24 L58 30 C53 33 48 40 41 35 C29 27 19 47 6 39 Z" fill="url(#ep-ribbon)"/>
@@ -782,7 +811,9 @@
               </span>
               <p class="event-point__text">Новые знакомства и&nbsp;возможности для&nbsp;совместных проектов</p>
             </article>
-            <article class="event-point" style="--card-i: 4">
+            </div>
+            <div class="event-point-wrap" style="--card-i: 4">
+            <article class="event-point">
               <span class="event-point__icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none">
                   <path d="M5 42 C18 35 28 47 43 38 C51 33 55 31 59 33 L59 38 C54 36 50 38 42 43 C28 52 17 40 5 47 Z" fill="url(#ep-ribbon)" opacity="0.85"/>
@@ -799,6 +830,7 @@
               </span>
               <p class="event-point__text">Небольшой фуршет в&nbsp;уютной атмосфере</p>
             </article>
+            </div>
         </div>
       </div>
     </section>
@@ -1333,17 +1365,18 @@
   })();
 
   (function initStackingCards() {
-    const cards = Array.from(document.querySelectorAll('.event-program__cards .event-point'));
-    if (!cards.length) return;
+    const wraps = Array.from(document.querySelectorAll('.event-program__cards .event-point-wrap'));
+    const cards = wraps.map((w) => w.querySelector('.event-point'));
+    if (!wraps.length || cards.some((c) => !c)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const fadeRange = 220;
     let ticking = false;
 
     function updateDeck() {
       ticking = false;
-      const rects = cards.map((card) => card.getBoundingClientRect());
-      const pinnedTops = cards.map((card) => parseFloat(getComputedStyle(card).top) || 100);
+      const fadeRange = window.innerWidth <= 680 ? 180 : 220;
+      const rects = wraps.map((wrap) => wrap.getBoundingClientRect());
+      const pinnedTops = wraps.map((wrap) => parseFloat(getComputedStyle(wrap).top) || 100);
 
       for (let i = 0; i < cards.length; i++) {
         let depth = 0;
@@ -1352,9 +1385,9 @@
           depth += progress;
         }
         const scale = (1 - depth * 0.028).toFixed(4);
-        const brightness = (1 - depth * 0.022).toFixed(4);
-        cards[i].style.transform = depth > 0.001 ? `scale(${scale})` : 'scale(1)';
-        cards[i].style.filter = depth > 0.001 ? `brightness(${brightness})` : 'none';
+        const dim = depth > 0.001 ? (depth * 0.022).toFixed(4) : '0';
+        cards[i].style.transform = depth > 0.001 ? `translate3d(0, 0, 0) scale(${scale})` : '';
+        cards[i].style.setProperty('--card-dim', dim);
       }
     }
 
@@ -1366,7 +1399,12 @@
     }
 
     window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('touchmove', requestUpdate, { passive: true });
     window.addEventListener('resize', requestUpdate, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('scroll', requestUpdate, { passive: true });
+      window.visualViewport.addEventListener('resize', requestUpdate, { passive: true });
+    }
     updateDeck();
   })();
   </script>
