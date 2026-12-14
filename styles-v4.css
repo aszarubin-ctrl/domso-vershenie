@@ -562,7 +562,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 14px;
+  gap: 22px;
   max-width: 515px;
   padding-top: 26px;
   border-top: 1px solid var(--color-border);
@@ -596,7 +596,7 @@ button {
 }
 
 .hero__fact:first-child .hero__fact-title {
-  max-width: 188px;
+  max-width: 155px;
 }
 
 .hero__fact-desc {
