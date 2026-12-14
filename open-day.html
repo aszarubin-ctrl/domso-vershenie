@@ -158,7 +158,7 @@
 
     /* Program section */
     .event-program {
-      padding: 44px 0 64px;
+      padding: 44px 0 24px;
       background-color: var(--color-white);
     }
 
@@ -178,7 +178,7 @@
       gap: 24px;
       max-width: 520px;
       margin: 0 auto;
-      padding-bottom: 80px;
+      padding-bottom: 64px;
     }
 
     .event-point {
@@ -235,89 +235,169 @@
       color: var(--color-navy);
     }
 
-    .event-quote-box {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 28px 32px;
-      background-color: #f4f7fb;
-      border: 1px solid rgba(44, 92, 156, 0.22);
-      border-left: 4px solid var(--color-blue);
-      border-radius: var(--radius-card);
-    }
-
-    .event-quote-box p {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.65;
-      color: var(--color-navy);
-    }
-
-    /* Audience & Manifesto section */
+    /* Audience & Details cards section */
     .event-invite {
-      padding: 76px 0 84px;
+      padding: 16px 0 44px;
       background-color: var(--color-white);
     }
 
-    .event-invite__box {
+    .event-invite__grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: 36px;
-      align-items: center;
-      padding: 40px 44px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .event-invite__card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 28px 26px 30px;
       background-color: #f4f7fb;
-      border: 1px solid var(--color-border);
+      border: 1px solid rgba(44, 92, 156, 0.16);
       border-radius: var(--radius-card);
     }
 
-    .event-invite__title {
-      margin: 0 0 14px;
+    .event-invite__card-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-family: var(--font-heading);
-      font-size: clamp(20px, 2.2vw, 28px);
-      font-weight: 800;
-      line-height: 1.22;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--color-navy);
+      color: var(--color-blue);
     }
 
-    .event-invite__text {
-      margin: 0 0 14px;
+    .event-invite__card-label::before {
+      content: "";
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background-color: var(--color-blue);
+      flex-shrink: 0;
+    }
+
+    .event-invite__card-text {
+      margin: 0;
       font-size: 14.5px;
       line-height: 1.65;
-      color: var(--color-navy-muted);
-    }
-
-    .event-invite__text:last-child {
-      margin-bottom: 0;
       color: var(--color-navy);
-      font-weight: 500;
     }
 
-    .event-invite__motto {
-      padding: 28px 26px;
+    /* Event logistics bottom section */
+    .event-details {
+      padding: 0 0 84px;
+      background-color: var(--color-white);
+    }
+
+    .event-details__card {
+      position: relative;
+      overflow: hidden;
+      padding: 40px 44px;
       border-radius: var(--radius-card);
-      background: linear-gradient(135deg, var(--color-blue) 0%, #1d4479 58%, var(--color-navy) 100%);
+      background: linear-gradient(135deg, #214c88 0%, #153664 52%, #071b38 100%);
       color: var(--color-white);
-      text-align: center;
+      box-shadow: 0 16px 40px rgba(1, 20, 46, 0.14);
     }
 
-    .event-invite__motto-label {
+    .event-details__wave {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .event-details__grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.65fr) minmax(0, 0.8fr) minmax(0, 1.55fr);
+      gap: 16px;
+    }
+
+    .event-details__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 20px 22px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+    }
+
+    .event-details__icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-white);
+    }
+
+    .event-details__label {
       display: block;
-      margin-bottom: 10px;
+      margin-bottom: 4px;
       font-family: var(--font-heading);
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.72);
     }
 
-    .event-invite__motto-text {
+    .event-details__value {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--color-white);
+    }
+
+    .event-details__footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .event-details__entry {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(125, 146, 54, 0.24);
+      border: 1px solid rgba(173, 206, 92, 0.45);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--color-white);
+    }
+
+    .event-details__entry svg {
+      color: #b9dc67;
+      flex-shrink: 0;
+    }
+
+    .event-details__motto {
       margin: 0;
       font-family: var(--font-heading);
-      font-size: clamp(18px, 1.9vw, 23px);
+      font-size: clamp(16px, 1.7vw, 21px);
       font-weight: 800;
-      line-height: 1.28;
+      line-height: 1.25;
       text-transform: uppercase;
+      letter-spacing: 0.02em;
       color: var(--color-white);
     }
 
@@ -333,10 +413,15 @@
     }
 
     @media (max-width: 1024px) {
-      .event-hero__grid,
-      .event-invite__box {
+      .event-hero__grid {
         grid-template-columns: 1fr;
         gap: 28px;
+      }
+
+      .event-invite__grid,
+      .event-details__grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
       }
 
       .sun-stage {
@@ -377,7 +462,15 @@
         font-size: 14px;
       }
 
-      .event-invite__box {
+      .event-invite__card {
+        padding: 22px 20px;
+      }
+
+      .event-details {
+        padding: 0 0 64px;
+      }
+
+      .event-details__card {
         padding: 28px 20px;
       }
     }
@@ -643,33 +736,102 @@
               <p class="event-point__text">Небольшой фуршет в&nbsp;уютной атмосфере</p>
             </article>
         </div>
+      </div>
+    </section>
 
-        <div class="event-quote-box">
-          <p>
-            Поговорим о&nbsp;том, чем мы можем быть полезны друг другу, что можем создать вместе, куда хотим двигаться дальше и&nbsp;для&nbsp;чего / для&nbsp;кого мы всё это делаем.
-          </p>
+    <!-- О встрече: три карточки -->
+    <section class="event-invite" aria-label="О встрече">
+      <div class="container">
+        <div class="event-invite__grid">
+          <article class="event-invite__card">
+            <span class="event-invite__card-label">О чём поговорим</span>
+            <p class="event-invite__card-text">
+              Поговорим о&nbsp;том, чем мы можем быть полезны друг другу, что можем создать вместе, куда хотим двигаться дальше и&nbsp;для&nbsp;чего / для&nbsp;кого мы всё это делаем.
+            </p>
+          </article>
+
+          <article class="event-invite__card">
+            <span class="event-invite__card-label">Кого приглашаем</span>
+            <p class="event-invite__card-text">
+              Приглашаем партнёров, единомышленников, специалистов, студентов, кто ищет новые знания и&nbsp;всех, кому интересно познакомиться с&nbsp;нашим Центром, его деятельностью.
+            </p>
+          </article>
+
+          <article class="event-invite__card">
+            <span class="event-invite__card-label">Атмосфера встречи</span>
+            <p class="event-invite__card-text">
+              В&nbsp;лёгкой и&nbsp;непринуждённой атмосфере встречаемся, знакомимся, вдохновляемся и&nbsp;делимся идеями!
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Кого приглашаем -->
-    <section class="event-invite" aria-labelledby="invite-title">
+    <!-- Дата, время и место проведения -->
+    <section class="event-details" aria-label="Дата, время и место проведения">
       <div class="container">
-        <div class="event-invite__box">
-          <div>
-            <h2 class="event-invite__title" id="invite-title">Кого мы приглашаем</h2>
-            <p class="event-invite__text">
-              Приглашаем партнёров, единомышленников, специалистов, студентов, кто ищет новые знания и&nbsp;всех, кому интересно познакомиться с&nbsp;нашим Центром, его деятельностью.
-            </p>
-            <p class="event-invite__text">
-              В&nbsp;лёгкой и&nbsp;непринуждённой атмосфере встречаемся, знакомимся, вдохновляемся и&nbsp;делимся идеями!
-            </p>
+        <div class="event-details__card">
+          <svg class="event-details__wave" viewBox="0 0 1200 320" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M-20 175C180 135 320 260 520 235C720 210 860 85 1040 105C1120 115 1175 95 1220 65" stroke="#ffffff" stroke-width="2.2" stroke-opacity="0.28" />
+            <path d="M-20 205C180 165 320 290 520 265C720 240 860 115 1040 135C1120 145 1175 125 1220 95" stroke="#ffffff" stroke-width="2" stroke-opacity="0.22" />
+            <path d="M-20 235C180 195 320 320 520 295C720 270 860 145 1040 165C1120 175 1175 155 1220 125" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.18" />
+            <path d="M-20 265C180 225 320 350 520 325C720 300 860 175 1040 195C1120 205 1175 185 1220 155" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.14" />
+          </svg>
+
+          <div class="event-details__grid">
+            <div class="event-details__item">
+              <span class="event-details__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="3" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+              </span>
+              <div>
+                <span class="event-details__label">Дата</span>
+                <p class="event-details__value">23&nbsp;декабря</p>
+              </div>
+            </div>
+
+            <div class="event-details__item">
+              <span class="event-details__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </span>
+              <div>
+                <span class="event-details__label">Время</span>
+                <p class="event-details__value">С&nbsp;13:00 до&nbsp;16:00</p>
+              </div>
+            </div>
+
+            <div class="event-details__item">
+              <span class="event-details__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s-6-5.35-6-10a6 6 0 1 1 12 0c0 4.65-6 10-6 10z" />
+                  <circle cx="12" cy="11" r="2.2" />
+                </svg>
+              </span>
+              <div>
+                <span class="event-details__label">Адрес</span>
+                <p class="event-details__value">
+                  «ДомСо-Вершение Центр инноваций и&nbsp;оздоровительных технологий», г.&nbsp;Москва, Ленинградский проспект 7с1, этаж&nbsp;2, кабинет&nbsp;220.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div class="event-invite__motto">
-            <span class="event-invite__motto-label">23 декабря · Москва</span>
-            <p class="event-invite__motto-text">
-              Открытые двери&nbsp;—<br />открытые возможности!
+          <div class="event-details__footer">
+            <div class="event-details__entry">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l-5 7h3l-4 7h12l-4-7h3l-5-7z" />
+                <path d="M12 17v4" />
+              </svg>
+              <span>Вход свободный! Приходи с&nbsp;друзьями!</span>
+            </div>
+
+            <p class="event-details__motto">
+              Открытые двери&nbsp;— открытые возможности!
             </p>
           </div>
         </div>
