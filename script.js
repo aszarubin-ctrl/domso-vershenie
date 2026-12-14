@@ -1005,18 +1005,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateThumb();
   })();
-
-  // Schedule PDF button: opens in a new tab natively AND triggers file download
-  const schedulePdfBtn = document.getElementById('schedule-pdf-btn');
-  if (schedulePdfBtn) {
-    schedulePdfBtn.addEventListener('click', () => {
-      const a = document.createElement('a');
-      a.href = schedulePdfBtn.getAttribute('href');
-      a.download = schedulePdfBtn.dataset.downloadName || 'Декабрь 2026🎄.pdf';
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    });
-  }
 });
