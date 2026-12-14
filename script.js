@@ -1078,7 +1078,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!title) return;
     const brandImg = title.querySelector('.hero__title-brand-img');
     const lines = title.querySelectorAll('.hero__title-fit');
-    const subtitle = title.closest('.hero__content')?.querySelector('.hero__subtitle');
+    const heroContent = title.closest('.hero__content');
+    const subtitle = heroContent?.querySelector('.hero__subtitle');
+    const facts = heroContent?.querySelector('.hero__facts');
     if (!brandImg || !lines.length) return;
 
     const getSubtitleTextWidth = () => {
@@ -1096,9 +1098,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const fit = () => {
       title.style.width = '';
+      if (facts) facts.style.maxWidth = '';
       const subW = getSubtitleTextWidth();
       if (subW > 0) {
-        title.style.width = `${subW.toFixed(1)}px`;
+        const wPx = `${subW.toFixed(1)}px`;
+        title.style.width = wPx;
+        if (facts) facts.style.maxWidth = wPx;
       }
 
       const targetW = brandImg.getBoundingClientRect().width || title.clientWidth;
