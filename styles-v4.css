@@ -303,6 +303,10 @@ button {
   padding: 0;
 }
 
+.nav__contacts {
+  display: none;
+}
+
 .nav__item {
   position: relative;
 }
@@ -2644,6 +2648,9 @@ button {
   }
 
   .nav {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
     position: absolute;
     top: calc(100% + 1px);
     left: 0;
@@ -2706,6 +2713,42 @@ button {
 
   .nav__item--open .nav__dropdown {
     display: block;
+  }
+
+  .nav__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 20px;
+    padding-bottom: 8px;
+    border-top: 1px solid rgba(44, 92, 156, 0.12);
+  }
+
+  .nav__contacts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .nav__contact-link {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-navy);
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+
+  .nav__contact-link:hover {
+    color: var(--color-blue);
+  }
+
+  .nav__contact-address {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--color-navy-muted);
   }
 
   .hero__content {
