@@ -108,6 +108,8 @@
     .event-hero__directions {
       display: flex;
       flex-wrap: nowrap;
+      width: fit-content;
+      max-width: 100%;
       gap: 12px 18px;
       padding-top: 22px;
       border-top: 1px solid var(--color-border);
@@ -368,6 +370,7 @@
     @media (max-width: 1180px) {
       .event-hero__directions {
         flex-wrap: wrap;
+        width: 100%;
       }
 
       .event-hero__dir-item {
