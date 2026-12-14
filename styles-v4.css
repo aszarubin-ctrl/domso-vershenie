@@ -2020,27 +2020,6 @@ button {
   color: rgba(255, 255, 255, 0.86);
 }
 
-.lead-box__max-row {
-  margin-top: 22px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-}
-
-.lead-box__max-text {
-  font-size: 14px;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.lead-box__max-btn {
-  padding: 9px 18px;
-  font-size: 12px;
-  background: linear-gradient(90deg, var(--color-navy) 0%, var(--color-blue) 50%, var(--color-navy) 100%);
-  box-shadow: 0 6px 16px rgba(1, 20, 46, 0.22);
-}
-
 .lead-box__contacts {
   display: grid;
   gap: 12px;
