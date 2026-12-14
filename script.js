@@ -1071,4 +1071,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateThumb();
   })();
+
+  // Fit hero subtitle lines to match exact width of brand SVG wordmark
+  (function initHeroTitleFit() {
+    const title = document.getElementById('hero-title');
+    if (!title) return;
+    const brandImg = title.querySelector('.hero__title-brand-img');
+    const lines = title.querySelectorAll('.hero__title-fit');
+    if (!brandImg || !lines.length) return;
+
+    const fit = () => {
+      const targetW = brandImg.getBoundingClientRect().width || title.clientWidth;
+      if (!targetW || targetW < 100) return;
+
+      lines.forEach((line) => {
+        line.style.fontSize = '100px';
+        const refW = line.getBoundingClientRect().width;
+        if (refW > 0) {
+          line.style.fontSize = `${((100 * targetW) / refW).toFixed(2)}px`;
+        }
+      });
+    };
+
+    fit();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fit);
+    }
+    if (!brandImg.complete) {
+      brandImg.addEventListener('load', fit, { once: true });
+    }
+    window.addEventListener('resize', fit);
+  })();
 });

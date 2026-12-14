@@ -501,10 +501,11 @@ button {
 
 .hero__title {
   margin: 0 0 22px;
+  width: min(100%, 490px);
   font-family: var(--font-heading);
   font-size: clamp(28px, 3.1vw, 42px);
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--color-navy);
@@ -520,9 +521,25 @@ button {
 
 .hero__title-brand-img {
   display: block;
-  width: min(100%, 490px);
+  width: 100%;
   height: auto;
   margin-bottom: 10px;
+}
+
+.hero__title-fit {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  line-height: 1.12;
+}
+
+.hero__title-fit--1 {
+  font-size: 46px;
+}
+
+.hero__title-fit--2 {
+  font-size: 25px;
+  margin-top: 4px;
 }
 
 .hero__subtitle {
