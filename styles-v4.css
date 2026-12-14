@@ -381,7 +381,7 @@ button {
 .header__actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
@@ -2746,6 +2746,10 @@ button {
   .header__cta {
     padding: 9px 16px;
     font-size: 13px;
+  }
+
+  .header__max-cta {
+    display: none;
   }
 
   .hero__facts {
