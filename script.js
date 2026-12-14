@@ -1072,34 +1072,64 @@ document.addEventListener('DOMContentLoaded', () => {
     updateThumb();
   })();
 
-  // Fit hero subtitle lines to match exact width of brand SVG wordmark
+  // Fit hero wordmark & subtitle lines to match exact right edge of hero subtitle
   (function initHeroTitleFit() {
     const title = document.getElementById('hero-title');
     if (!title) return;
     const brandImg = title.querySelector('.hero__title-brand-img');
     const lines = title.querySelectorAll('.hero__title-fit');
+    const subtitle = title.closest('.hero__content')?.querySelector('.hero__subtitle');
     if (!brandImg || !lines.length) return;
 
+    const getSubtitleTextWidth = () => {
+      if (!subtitle || window.innerWidth <= 640) return 0;
+      const range = document.createRange();
+      range.selectNodeContents(subtitle);
+      const rects = Array.from(range.getClientRects()).filter((r) => r.width > 1 && r.height > 1);
+      if (!rects.length) return 0;
+      const maxRight = Math.max(...rects.map((r) => r.right));
+      const titleLeft = title.getBoundingClientRect().left;
+      const measured = maxRight - titleLeft;
+      const parentMax = title.parentElement ? title.parentElement.clientWidth : measured;
+      return measured > 200 ? Math.min(measured, parentMax) : 0;
+    };
+
     const fit = () => {
+      title.style.width = '';
+      const subW = getSubtitleTextWidth();
+      if (subW > 0) {
+        title.style.width = `${subW.toFixed(1)}px`;
+      }
+
       const targetW = brandImg.getBoundingClientRect().width || title.clientWidth;
       if (!targetW || targetW < 100) return;
 
       lines.forEach((line) => {
-        line.style.fontSize = '100px';
-        const refW = line.getBoundingClientRect().width;
-        if (refW > 0) {
-          line.style.fontSize = `${((100 * targetW) / refW).toFixed(2)}px`;
+        let size = 40;
+        line.style.fontSize = `${size}px`;
+        for (let i = 0; i < 5; i++) {
+          const curW = line.getBoundingClientRect().width;
+          if (!curW) break;
+          if (Math.abs(curW - targetW) < 0.25) break;
+          size = (size * targetW) / curW;
+          line.style.fontSize = `${size.toFixed(2)}px`;
         }
       });
     };
 
     fit();
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(fit);
+    if (document.fonts) {
+      if (document.fonts.ready) {
+        document.fonts.ready.then(fit);
+      }
+      if (typeof document.fonts.addEventListener === 'function') {
+        document.fonts.addEventListener('loadingdone', fit);
+      }
     }
     if (!brandImg.complete) {
       brandImg.addEventListener('load', fit, { once: true });
     }
+    window.addEventListener('load', fit);
     window.addEventListener('resize', fit);
   })();
 });
